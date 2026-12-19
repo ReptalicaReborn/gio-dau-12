@@ -1,0 +1,36 @@
+{"id": "R01", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 1085, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "R02", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 1228, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "R03", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 995, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "R04", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 886, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "R05", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 901, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "R06", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 822, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "R07", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 730, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "R08", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 781, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "R09", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 846, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "R10", "budget": 16384, "answer": "\n[10, 8, 6, 22, 3, 23]", "finish": "stop", "output_tokens": 10698, "input_tokens": 657, "reasoning_tokens": 10677, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "R11", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 887, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "R12", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 980, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "S01", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 978, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "S02", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 1120, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "S03", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 913, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "S04", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 814, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "S05", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 869, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "S06", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 792, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "S07", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 701, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "S08", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 737, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "S09", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 838, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "S10", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 648, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "S11", "budget": 16384, "answer": "\n[2, 2, 4, 1, 4, 3]", "finish": "stop", "output_tokens": 14354, "input_tokens": 851, "reasoning_tokens": 14336, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "S12", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 968, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "T01", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 1000, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "T02", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 1128, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "T03", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 927, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "T04", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 834, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "T05", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 876, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "T06", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 799, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "T07", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 718, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "T08", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 751, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "T09", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 849, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "T10", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 652, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "T11", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 864, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}
+{"id": "T12", "budget": 16384, "answer": null, "finish": "length", "output_tokens": 16384, "input_tokens": 982, "reasoning_tokens": 16384, "served": "hosted_vllm/VAI-Legal-1.3.3"}

@@ -1,0 +1,890 @@
+===== R06 =====
+
+Mấy bữa trước Tết, bà nội đem theo cái bóp có đúng 2.500.000đ đi đổi tiền mới đặng để dành lì xì. Mớ tiền mới bả nhận chỉ toàn bốn mệnh giá 20.000đ, 50.000đ, 100.000đ, 200.000đ, mệnh giá nào cũng có ít nhứt một tờ. Chỗ đổi tiền ăn phí bằng 8% tổng mệnh giá mấy tờ loại nhỏ (20.000đ với 50.000đ) cộng thêm 4% tổng mệnh giá mấy tờ loại lớn (100.000đ với 200.000đ); bả móc bóp trả luôn cả tiền mới nhận về lẫn tiền phí. Đổi xong bả ghé mua thêm mấy hộp mứt dừa (số nguyên từ 1 tới 5 hộp), mỗi hộp 85.000đ, cũng móc bóp trả. Ngoài ra bả hổng có thu hay xài gì khác trơn; tối về mở ra đếm lại thì trong bóp còn đúng 357.000đ.
+Bả lấy hết trơn số tờ tiền mới đó chia vô đúng 16 bao lì xì gồm hai thứ là bao đỏ với bao vàng (thứ nào cũng có ít nhứt một bao). Mỗi bao đỏ bỏ đúng 2 tờ khác mệnh giá, mà bao đỏ nào cũng có tổng số tiền trỏng bằng y nhau. Mỗi bao vàng bỏ đúng 1 tờ. Tổng số tiền trong hết thảy mấy bao đỏ bằng tổng số tiền trong hết thảy mấy bao vàng, đồng thời số tiền trong mỗi bao đỏ lớn hơn hẳn số tiền trong bất kỳ bao vàng nào.
+Câu hỏi (tiền tính bằng ngàn đồng):
+1. Bả đã mua mấy hộp mứt dừa?
+2. Có mấy bao lì xì đỏ?
+3. Trong mớ tiền mới có bao nhiêu tờ 100.000đ?
+4. Bả trả tiền phí đổi tiền hết nhiêu?
+5. Tổng tiền trong 5 bao lì xì có giá trị cao nhứt là nhiêu?
+6. Có bao nhiêu bộ số lượng (số hộp mứt, số tờ 20.000đ, số tờ 50.000đ, số tờ 100.000đ, số tờ 200.000đ, số bao đỏ) thỏa hết mấy điều kể trên?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== T01 =====
+
+ê m coi giùm t cái sơ đồ nàyy vs, t cx ko bit gọi ai là j nữa 😭
+nhà ông Bảo có đúng 15 ng sau (mã số, tên, giới tính):
+1 ông Bảo (nam), 2 bà Hạnh (nữ), là vợ chồng.
+Bốn con ruột của ông bà: 3 Quang (nam), 4 Lan (nữ), 5 Minh (nam), 6 Thu (nữ). Không ai sinh cùng năm; thứ tự sinh chx bit.
+Dâu, rể: 7 Ngọc (nữ) là vợ Quang, 8 Đức (nam) là chồng Lan, 9 Hà (nữ) là vợ Minh, 10 Sơn (nam) là chồng Thu.
+Năm cháu: 11 Khang (nam, sinh 2010), 12 Vy (nữ, 2014), 13 Su (nữ, 2016), 14 Bin (nam, 2008), 15 Na (nữ, 2012). Mỗi cháu là con của đúng một trong bốn cặp vợ chồng trên, và cặp nào cx có ít nhất một con.
+
+Quy ước xưng hô (kiểu miền Bắc, áp dụng đúng như sau, ko dùng cách gọi khác):
+- Anh chị em ruột gọi nhau theo tuổi thật: ng lớn hơn là anh (nam) hoặc chị (nữ), ng nhỏ hơn là em.
+- Hai ng cùng thế hệ nhưng khác nhánh: xét nơi hai nhánh tách ra, ai thuộc nhánh của ng anh/chị thì là anh/chị, bất kể tuổi thật.
+- Anh chị em ruột và họ của bố: ng thuộc vai trên bố là bác; vai dưới bố thì nam là chú, nữ là cô. Của mẹ: vai trên mẹ là bác; vai dưới mẹ thì nam là cậu, nữ là dì.
+- Vợ hoặc chồng của bác là bác; vợ của chú là thím; chồng của cô là chú; vợ của cậu là mợ; chồng của dì là chú.
+- Người con dâu, con rể gọi anh chị em của vợ/chồng mình như vợ/chồng mình gọi.
+- Cháu gọi bố mẹ của bố là ông nội, bà nội; bố mẹ của mẹ là ông ngoại, bà ngoại.
+
+info nè:
+a) Khang gọi Thu là cô và gọi Lan là bác.
+b) Vy và Khang là anh em ruột.
+c) Na gọi Hà là thím.
+d) Đức gọi Quang là em.
+e) Bin gọi tất cả anh chị em họ của mình là anh hoặc chị.
+
+hỏi xíu nha:
+1. Trong 15 ng, Khang gọi bn ng là bác?
+2. có bn cháu gọi bà Hạnh là bà ngoại?
+3. Tổng mã số của nhg ng mà Su gọi là mợ?
+Hai gia phả khác nhau nếu khác thứ tự sinh của bốn ng con hoặc khác cặp bố mẹ của ít nhất một cháu.
+4. Bỏ riêng dữ kiện c), có bn gia phả mà Na gọi đúng bốn cháu còn lại là em?
+5. Vẫn bỏ riêng c), xét các gia phả vừa đếm ở câu 4. Tính tổng các giá trị khác nhau của tổng mã ở câu 3, mỗi giá trị chỉ tính một lần.
+6. Khôi phục c), bỏ riêng b). Trong các gia phả mà có đúng ba cháu gọi bà Hạnh là bà ngoại, có bn gia phả mà Khang đc đúng hai cháu khác gọi là anh?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== S03 =====
+
+Nhà anh Tuấn dùng một cuốn lịch âm giả định (không dùng lịch âm thật). Dương lịch vẫn là lịch thường; ngày 24/10/2041 là Thứ Năm.
+Theo lịch giả định: mùng 1 tháng Mười âm là ngày 24/10/2041. Sau đó các tháng nối tiếp nhau như sau: tháng Mười có 30 ngày, tháng Mười Một có 29 ngày, tiếp theo là tháng Mười Một nhuận có 30 ngày, rồi tháng Chạp có 29 ngày. Hết tháng Chạp là mùng 1 Tết.
+
+Năm nay có hai đám giỗ:
+- Ông nội mất ngày 30 tháng Mười Một (tháng thường).
+- Bà ngoại mất ngày 3 tháng Mười Một nhuận (của một năm nhuận trước đây).
+Quy tắc của dòng họ:
+(R1) Người mất trong tháng thường thì ngày giỗ chính tính theo tháng thường cùng tên. Người mất trong tháng nhuận thì: năm nào có tháng nhuận cùng tên, giỗ chính tính theo tháng nhuận đó; năm không có thì tính theo tháng thường.
+(R2) Nếu tháng tính giỗ không có ngày đó thì giỗ chính là ngày cuối của tháng ấy.
+(R3) Được làm giỗ đúng ngày giỗ chính, hoặc sớm hơn tối đa 7 ngày; không được làm muộn.
+(R4) Nếu làm sớm thì phải vào Thứ Bảy hoặc Chủ Nhật. Làm đúng ngày giỗ chính thì thứ nào cũng được.
+(R5) Không làm giỗ vào ngày mùng 1 hoặc ngày rằm (15) âm lịch.
+(R6) Tuấn phải có mặt ở giỗ ông nội; Tuấn ở nhà từ ngày 15/12/2041 đến hết 3/1/2042. Giỗ bà ngoại không cần Tuấn.
+(R7) Hai giỗ không được làm cùng ngày, và hai ngày làm phải cách nhau ít nhất 3 ngày (ví dụ ngày 5 và ngày 8 là được).
+
+Câu hỏi (ngày viết dạng số YYYYMMDD, ví dụ 20420105):
+1. Ngày giỗ chính của ông nội (dương lịch)?
+2. Ngày giỗ chính của bà ngoại (dương lịch)?
+3. Xét riêng giỗ ông nội (R2 đến R6), có bao nhiêu ngày có thể làm?
+Ba câu sau xét mọi lịch thỏa cả R1 đến R7. Chi phí tính bằng điểm, bằng tổng số ngày cúng sớm của cả hai đám cộng 4 điểm nếu hai ngày cúng không cùng tuần (tuần từ thứ Hai đến Chủ nhật).
+4. Có bao nhiêu cặp ngày cúng hợp lệ?
+5. Nếu tăng khoảng cách tối thiểu lên 4 ngày, chi phí nhỏ nhất là bao nhiêu?
+6. Trở về khoảng cách 3 ngày. Nếu Tuấn có thể về từ 14/12 thay vì 15/12 và cả hai đám đều phải cúng sớm, ngày cúng ông của lịch có chi phí nhỏ nhất là ngày nào?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== S07 =====
+
+Ngày giỗ, sáu người An, Bình, Cúc, Dũng, Hạnh, Phúc lần lượt vào thắp hương, mỗi người đúng một lượt khác nhau từ 1 đến 6. Biết chắc: An vào trước Bình (không nhất thiết liền nhau), nhưng An không vào ở lượt 1; Hạnh vào trước Phúc (không nhất thiết liền nhau).
+Sau đó cả sáu người, mỗi người nói đúng một câu:
+- An: "Giữa An và Bình có đúng hai người khác."
+- Bình: "Cúc vào trước An."
+- Cúc: "Dũng vào ở lượt kế tiếp ngay sau Cúc."
+- Dũng: "Phúc vào ở lượt lẻ (1, 3 hoặc 5)."
+- Hạnh: "Bình vào trước Hạnh."
+- Phúc: "Người vào ở lượt kế tiếp ngay sau Hạnh là An hoặc Cúc."
+Biết rằng không có hai người nào vào ở hai lượt kế tiếp nhau mà cùng nói sai, và tính trong ba người vào ở các lượt lẻ (1, 3, 5) thì số người nói đúng nhiều hơn hẳn so với trong ba người vào ở các lượt chẵn (2, 4, 6).
+Mã người: An=1, Bình=2, Cúc=3, Dũng=4, Hạnh=5, Phúc=6.
+1. Phúc vào ở lượt thứ mấy?
+2. Tổng mã của tất cả những người nói sai là bao nhiêu?
+3. Nếu bỏ điều kiện so sánh số người nói đúng giữa nhóm lượt lẻ và nhóm lượt chẵn (giữ nguyên mọi dữ kiện và điều kiện khác), có bao nhiêu thứ tự thỏa mãn?
+4. Quay lại đề gốc, nếu Bình nói "Cúc vào sau An" thay cho câu cũ (giữ nguyên mọi dữ kiện và điều kiện khác của đề gốc), có bao nhiêu thứ tự thỏa mãn?
+5. Trong trường hợp ở câu 4, mã của người vào đầu tiên (lượt 1) là bao nhiêu?
+6. Trong trường hợp ở câu 3, mã của người vào cuối cùng (lượt 6) là bao nhiêu?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== T12 =====
+
+m đọc thử mấy tin nhắn nàyy ik, t cx ko bit ai nhắn cái j nữa
+group zalo lo đám giỗ có bốn ng: Út Hiền và chị Tám là ng miền Nam; cô Thoa và anh Quân là ng miền Bắc. Mỗi ng luôn dùng từ theo vùng của mình, nghĩa như sau:
+- Người miền Nam: "thơm" là quả dứa; "mận" là quả roi; "chén" là bát ăn cơm; "đậu" (đứng một mình) là đậu xanh; "nem" (đứng một mình) là nem chua.
+- Người miền Bắc: "mận" là quả mận (khác quả roi); "chén" là chén uống trà (khác bát ăn cơm); "đậu" (đứng một mình) là đậu phụ; "nem" (đứng một mình) là nem rán (khác nem chua).
+Giá mua mỗi món (tính bằng nghìn đồng): quả dứa 20/trái; bát ăn cơm 15/cái; chén uống trà 10/cái; quả roi 30/ký; quả mận 45/ký; đậu xanh 25/gói; đậu phụ 15/gói; nem chua 40/hộp; nem rán 55/hộp.
+Khi xuất tn, tên ng gửi từ tin thứ hai trở đi bị mất. Sáu tin theo đúng thứ tự thời gian, mỗi tin là một yêu cầu mua riêng (ko trùng nhau):
+T1 (Út Hiền): "Mua 3 trái thơm, 10 cái chén."
+T2 (ko rõ): "Lấy 6 cái chén, 1 ký mận."
+T3 (ko rõ): "Mua 3 ký mận, 7 gói đậu."
+T4 (ko rõ): "Thêm 2 hộp nem, 2 cái chén."
+T5 (ko rõ): "Lấy 2 ký mận, 4 gói đậu."
+T6 (ko rõ): "Thêm 3 hộp nem, 1 gói đậu."
+info nè:
+- Cả bốn ng đều gửi ít nhất một tin, và ko có hai tin liên tiếp nào do cùng một ng gửi.
+- nếu hiểu mọi từ "chén", "mận", "đậu", "nem" trong cả sáu tin đều theo nghĩa miền Bắc ("thơm" vẫn là quả dứa) thì tổng số tiền tính ra ít hơn tổng số tiền đúng (khi hiểu mỗi tin theo vùng của ng gửi tin đó) là 75 nghìn đồng.
+- tổng số tiền đúng của các tin do anh Quân gửi là 310 nghìn đồng.
+hỏi xíu nha (đơn vị: cái, ký, hộp, nghìn đồng):
+1. tổng số bát ăn cơm cần mua.
+2. tổng số ký quả roi cần mua.
+3. tổng số hộp nem rán cần mua.
+4. nếu riêng các tin của cô Thoa bị hiểu nhầm theo nghĩa miền Nam (các tin của ba ng còn lại vẫn hiểu đúng theo vùng của họ), tổng số tiền của cả sáu tin là bn nghìn đồng?
+5. có bn cách gán ng gửi cho T2, T3, T4, T5, T6 phù hợp vs mọi dữ kiện?
+6. tổng số chén uống trà cần mua.
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== R04 =====
+
+Họ Nguyễn ở ngoài quê dùng một cuốn lịch âm giả định (chứ nỏ dùng lịch âm thiệt mô). Dương lịch thì vẫn là lịch thường; ngày 27/6/2043 là Thứ Bảy.
+Chiếu theo cuốn lịch giả định ni: mùng 1 tháng Sáu âm là ngày 27/6/2043; tháng Sáu có 29 ngày, tháng Bảy có 30 ngày, tháng Tám có 29 ngày.
+
+Sắp tới ở nhà thờ họ có hai đám giỗ:
+- Chú Tư mất ngày 30 tháng Sáu.
+- Cụ bà mất ngày mùng 2 tháng Bảy.
+Lệ họ quy định như ri:
+(R1) Hễ trong tháng mà nỏ có ngày mất thì ngày giỗ chính là ngày cuối của tháng nớ.
+(R2) Mỗi đám giỗ được mần đúng ngày giỗ chính hoặc mần sớm hơn tối đa 7 ngày, nỏ được mần muộn mô.
+(R3) Mần sớm thì phải nhằm vô Thứ Bảy hoặc Chủ Nhật; còn mần đúng ngày giỗ chính thì nhằm thứ mô cũng được.
+(R4) Nỏ mần giỗ vô ngày mùng 1 hoặc ngày rằm âm lịch.
+(R5) Chị Hằng (cháu gái của cụ bà) bắt buộc phải có mặt ở đám giỗ cụ bà. Chị đi mần theo ca: cứ mần ba ngày thì nghỉ một ngày, lặp đi lặp lại đều đặn y như rứa; ngày 3/7/2043 là một ngày nghỉ. Chị chỉ về dự được vô ngày nghỉ thôi.
+(R6) Có thể gộp hai đám giỗ vô mần chung một ngày nếu ngày nớ hợp lệ cho cả hai đám giỗ. Còn nếu mần riêng thì hai ngày phải khác nhau và nỏ được liền kề nhau.
+
+Câu hỏi (ngày viết dạng số YYYYMMDD, ví dụ 20430815):
+1. Ngày giỗ chính của chú Tư (dương lịch)?
+2. Ngày giỗ chính của cụ bà (dương lịch)?
+3. Có bao nhiêu ngày có thể mần giỗ gộp?
+Với ba câu sau ni, bỏ dữ kiện ngày 3/7 là ngày nghỉ. Xét bốn lịch ca có ngày nghỉ đầu tiên trong tháng 7 dương lần lượt là ngày 1, 2, 3 hoặc 4. Mỗi lịch vẫn lặp chu kỳ bốn ngày cả trước lẫn sau ngày nghỉ ấy.
+4. Có bao nhiêu lịch ca cho phép gộp giỗ?
+5. Tính tổng số bộ (lịch ca, ngày cúng chú Tư, ngày cúng cụ bà) hợp lệ nếu mần riêng.
+6. Chỉ xét các lịch ca cho phép mần riêng. Trong tháng Bảy âm, có bao nhiêu ngày cuối tuần khác mùng 1 và rằm mà Hằng được nghỉ theo ít nhất một trong các lịch ca này?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== S08 =====
+
+Chiều 30 Tết, bình hoa trên bàn thờ đặt ở nhà trên bị vỡ. Lúc xảy ra chuyện, mỗi đứa trong năm đứa cháu Tí, Tèo, Bin (con trai) và Na, Mít (con gái) chỉ đang ở đúng một trong hai chỗ: nhà trên hoặc dưới bếp. Đúng một đứa trong năm đứa làm vỡ bình hoa; đứa làm vỡ lúc ấy tất nhiên đang ở nhà trên và chắc chắn nói dối. Mỗi đứa khai đúng một câu dưới đây (câu của đứa nói thật là đúng, câu của đứa nói dối là sai; câu ghép bằng "và" chỉ đúng khi cả hai vế cùng đúng, câu ghép bằng "hoặc" đúng khi có ít nhất một vế đúng):
+- Tí: "Lúc ấy cháu ở dưới bếp, hoặc Tèo nói dối."
+- Tèo: "Lúc ấy Bin ở cùng chỗ với cháu, và Mít không làm vỡ bình hoa."
+- Bin: "Lúc ấy Tèo ở dưới bếp, và Na nói thật."
+- Na: "Cháu không làm vỡ bình hoa, và lúc ấy Tí ở cùng chỗ với đứa làm vỡ."
+- Mít: "Số đứa ở nhà trên lúc ấy bằng đúng số đứa nói dối trong năm đứa."
+Bà nội nhớ chắc chắn ba điều: ở nhà trên có ít nhất một đứa nói thật và ở dưới bếp cũng có ít nhất một đứa nói thật; lúc ấy ở nhà trên số cháu trai bằng số cháu gái; và trong cả năm đứa thì số đứa nói thật nhiều hơn hẳn số đứa nói dối.
+Mã: Tí=1, Tèo=2, Bin=3, Na=4, Mít=5.
+1. Mã của đứa làm vỡ bình hoa?
+2. Lúc ấy có bao nhiêu đứa đang ở nhà trên?
+3. Bin nói thật (ghi 1) hay nói dối (ghi 0)?
+4. Tổng mã của những đứa lúc ấy đang ở dưới bếp?
+5. Tổng mã của những đứa nói dối?
+6. Có bao nhiêu cách xác định đồng thời (đứa làm vỡ, chỗ đứng của từng đứa, ai nói thật ai nói dối) thỏa mãn mọi điều trên?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== R09 =====
+
+Đám giỗ đầu ông Hòa. Có bảy người trong họ được mời: ông Tư, bà Tư (vợ ông Tư), chú Sáu (con trai ông bà Tư), cô Bảy (con gái ông bà Tư), anh Khang (con chú Sáu), chị Vy (vợ Khang) và em Minh (con cô Bảy). Bữa nớ mỗi người hoặc rảnh hoặc bận; chuyện đi hay không cứ y theo mấy quy tắc ni, không có ngoại lệ chi hết:
+1. Ông Tư đi khi và chỉ khi ông rảnh.
+2. Bà Tư đi khi và chỉ khi bà rảnh và ông Tư đi.
+3. Chú Sáu đi khi và chỉ khi chú rảnh hoặc trường hợp ông Tư đi nhưng bà Tư không đi (ông đi một mình thì chú gác công chuyện lại đi phụ ông).
+4. Cô Bảy đi khi và chỉ khi cô rảnh, chú Sáu đi và bà Tư không đi (xe chú Sáu chỉ còn chỗ đón cô khi không chở bà Tư).
+5. Anh Khang đi khi và chỉ khi anh rảnh và có ít nhất một trong hai người bà Tư, chú Sáu đi.
+6. Chị Vy đi khi và chỉ khi chị rảnh và anh Khang không đi (hai vợ chồng coi tiệm, chỉ một người được vắng).
+7. Em Minh đi khi và chỉ khi Minh rảnh và có đúng một trong hai người cô Bảy, chị Vy đi.
+Quy ước giả định: "nếu X bị buộc vắng" (hoặc "bị buộc đi") nghĩa là X vắng (hoặc đi) bất kể quy tắc của X; tình trạng rảnh/bận của mọi người giữ nguyên như thực tế; những người còn lại vẫn theo quy tắc. Trong một tình huống, một người là "then chốt" nếu riêng người nớ bị buộc vắng (thêm vô các giả định của tình huống nớ) thì tổng số người đi giảm ít nhất 2.
+Dữ kiện: bữa nớ thực tế có đúng 3 người đi; biết thêm rằng nếu bà Tư bị buộc vắng thì có đúng 4 người đi.
+Câu hỏi:
+1. Có mấy bộ tình trạng rảnh/bận của 7 người phù hợp với mọi dữ kiện?
+2. Có mấy người mà tình trạng rảnh/bận thực tế được xác định chắc chắn?
+3. Nếu ông Tư bị buộc vắng và bà Tư bị buộc đi, có mấy người đi?
+4. Nếu chú Sáu bị buộc vắng và cô Bảy bị buộc đi, có mấy người đi?
+5. Trong tình huống "bà Tư bị buộc vắng", có mấy người then chốt?
+6. Xét mọi cách chọn hai người khác nhau X, Y rồi cho X bị buộc vắng và Y bị buộc đi; số người đi lớn nhất trong các tình huống như rứa là bao nhiêu?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== T09 =====
+
+m coi thử ai đi đc vs, t cx ko bit xếp saoo lun
+giỗ đầu ông Hòa có bảy ng họ hàng đc mời: ông Tư, bà Tư (vợ ông Tư), chú Sáu (con trai ông bà Tư), cô Bảy (con gái ông bà Tư), anh Khang (con chú Sáu), chị Vy (vợ Khang) và em Minh (con cô Bảy). Hôm đó mỗi ng hoặc rảnh hoặc bận; việc đi hay ko theo đúng các quy tắc sau, ko có ngoại lệ:
+1. Ông Tư đi khi và chỉ khi ông rảnh.
+2. Bà Tư đi khi và chỉ khi bà rảnh và ông Tư đi.
+3. Chú Sáu đi khi và chỉ khi chú rảnh hoặc trg hợp ông Tư đi nhưng bà Tư ko đi (ông đi một mình thì chú bỏ việc đi phụ ông).
+4. Cô Bảy đi khi và chỉ khi cô rảnh, chú Sáu đi và bà Tư ko đi (xe chú Sáu chỉ còn chỗ đón cô khi ko chở bà Tư).
+5. Anh Khang đi khi và chỉ khi anh rảnh và có ít nhất một trong hai ng bà Tư, chú Sáu đi.
+6. Chị Vy đi khi và chỉ khi chị rảnh và anh Khang ko đi (hai vợ chồng trông tiệm, chỉ một ng đc vắng).
+7. Em Minh đi khi và chỉ khi Minh rảnh và có đúng một trong hai ng cô Bảy, chị Vy đi.
+Quy ước giả định: "nếu X bị buộc vắng" (hoặc "bị buộc đi") nghĩa là X vắng (hoặc đi) bất kể quy tắc của X; tình trạng rảnh/bận của mn giữ nguyên như thực tế; nhg ng còn lại vẫn theo quy tắc. Trong một tình huống, một ng là "then chốt" nếu riêng ng đó bị buộc vắng (thêm vào các giả định của tình huống ấy) thì tổng số ng đi giảm ít nhất 2.
+info nè: thực tế có đúng 3 ng đi; bit thêm rằng nếu bà Tư bị buộc vắng thì có đúng 4 ng đi.
+hỏi xíu nha:
+1. có bn bộ tình trạng rảnh/bận của 7 ng phù hợp vs mọi dữ kiện?
+2. có bn ng mà tình trạng rảnh/bận thực tế đc xác định chắc chắn?
+3. nếu ông Tư bị buộc vắng và bà Tư bị buộc đi, có bn ng đi?
+4. nếu chú Sáu bị buộc vắng và cô Bảy bị buộc đi, có bn ng đi?
+5. Trong tình huống "bà Tư bị buộc vắng", có bn ng then chốt?
+6. Xét mọi cách chọn hai ng khác nhau X, Y r cho X bị buộc vắng và Y bị buộc đi; số ng đi lớn nhất trong các tình huống như z là bn?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== R01 =====
+
+Cả đại gia đình nhà ông Bảo gói gọn đúng 15 người dưới đây (theo mã số, tên, giới tính):
+1 ông Bảo (nam), 2 bà Hạnh (nữ), ông bà là vợ chồng.
+Ông bà đẻ được bốn người con ruột: 3 Quang (nam), 4 Lan (nữ), 5 Minh (nam), 6 Thu (nữ). Chẳng ai sinh trùng năm với ai, cơ mà thứ tự trên dưới thế nào thì chưa rõ.
+Dâu, rể trong nhà: 7 Ngọc (nữ) là vợ Quang, 8 Đức (nam) là chồng Lan, 9 Hà (nữ) là vợ Minh, 10 Sơn (nam) là chồng Thu.
+Đàn cháu có năm đứa: 11 Khang (nam, sinh 2010), 12 Vy (nữ, 2014), 13 Su (nữ, 2016), 14 Bin (nam, 2008), 15 Na (nữ, 2012). Đứa nào cũng là con của đúng một trong bốn đôi vợ chồng kể trên, mà đôi nào cũng có ít nhất một đứa con.
+
+Lệ xưng hô trong nhà (chuẩn lối ngoài Bắc, cứ chiếu đúng như dưới đây mà gọi, không dùng lối gọi khác):
+- Anh chị em ruột thịt gọi nhau cứ theo tuổi thật: ai nhiều tuổi hơn thì là anh (nam) hoặc chị (nữ), ít tuổi hơn thì làm em.
+- Hai người ngang hàng cùng thế hệ nhưng khác nhánh: cứ gióng lên chỗ hai nhánh tách nhau ra, ai ở bên nhánh của người làm anh/chị thì là anh/chị tất, bất kể tuổi thật lớn bé thế nào.
+- Với anh chị em ruột và anh chị em họ đằng bố: ai vai trên bố thì gọi là bác; vai dưới bố thì nam là chú, nữ là cô. Còn đằng mẹ: ai vai trên mẹ cũng là bác; vai dưới mẹ thì nam là cậu, nữ là dì.
+- Vợ hay chồng của bác đều gọi là bác tuốt; vợ của chú là thím; chồng của cô là chú; vợ của cậu là mợ; chồng của dì cũng là chú.
+- Con dâu, con rể gọi anh chị em của vợ/chồng mình y như cách vợ/chồng mình gọi.
+- Đám cháu gọi bố mẹ của bố là ông nội, bà nội; còn bố mẹ của mẹ là ông ngoại, bà ngoại.
+
+Mấy chuyện đã biết:
+a) Thằng Khang gọi Thu là cô và gọi Lan là bác.
+b) Con bé Vy với thằng Khang là anh em ruột.
+c) Con bé Na gọi Hà là thím.
+d) Đức gọi Quang bằng em.
+e) Thằng Bin gọi tất tật đám anh chị em họ của nó là anh hoặc chị hết.
+
+Câu hỏi:
+1. Tính trong cả 15 người đấy, thằng Khang gọi bao nhiêu người là bác?
+2. Có bao nhiêu đứa cháu gọi bà Hạnh là bà ngoại?
+3. Tổng mã số của những ai mà con bé Su gọi là mợ?
+Hai bản gia phả khác nhau nếu khác thứ tự sinh của bốn người con hoặc khác cặp bố mẹ của ít nhất một cháu.
+4. Bỏ riêng dữ kiện c), có bao nhiêu gia phả mà Na gọi đúng bốn cháu còn lại là em?
+5. Vẫn bỏ riêng c), xét các gia phả vừa đếm ở câu 4. Tính tổng các giá trị khác nhau của tổng mã ở câu 3, mỗi giá trị chỉ tính một lần.
+6. Khôi phục c), bỏ riêng b). Trong các gia phả mà có đúng ba cháu gọi bà Hạnh là bà ngoại, có bao nhiêu gia phả mà Khang được đúng hai cháu khác gọi là anh?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== R05 =====
+
+Chị Hà đứng giữ cái tài khoản quỹ đám giỗ ông nội của bốn anh chị em. Hồi đầu tháng số dư trong nớ là 1.250.000đ. Tờ sao kê trong tháng có đúng 7 giao dịch, lần lượt theo đúng thứ tự y ri:
+1) Anh Sơn chuyển vô S đồng.
+2) Chi đặt đồ cúng lễ 2.X40.000đ (X là một chữ số bị lem mờ, từ 0 tới 9).
+3) Anh Long chuyển vô L đồng.
+4) Một giao dịch 600.000đ ghi nội dung "ban ghe", hông rõ là tiền vô hay tiền ra.
+5) Trả tiền mâm cỗ: m mâm, đơn giá 650.000đ một mâm (m là số nguyên từ 4 tới 8); nếu đặt từ 7 mâm trở lên thì được nhà hàng bớt 250.000đ trên tổng tiền cỗ.
+6) Chị Mai chuyển vô M đồng.
+7) Chi tiền bông trái với phí 880.000đ.
+Biết thêm nghen: S, L, M đôi một khác nhau, đều là bội của 500.000đ trong đoạn từ 1.000.000đ tới 4.000.000đ, mà anh Sơn góp nhiều hơn anh Long. Thực tế số dư hông khi mô bị âm (từ hồi đầu tháng và sau mỗi giao dịch đều từ 0đ trở lên), cuối tháng sau giao dịch 7 còn đúng 830.000đ. Cứ mỗi lần xong một giao dịch mà số dư ngay sau đó nhỏ hơn hẳn 1.500.000đ thì ngân hàng nhắn một tin cảnh báo (số dư đầu tháng hông tính là giao dịch). Cả tháng có đúng 3 tin cảnh báo, mà hông có hai giao dịch liên tiếp mô cùng bị cảnh báo. Chị Hà nhẩm thấy: nếu giữ nguyên số tiền với chiều vô/ra của từng khoản nhưng đổi chỗ thứ tự giao dịch 3 với giao dịch 6 cho nhau, hoặc chỉ đổi chỗ thứ tự giao dịch 4 với giao dịch 5 cho nhau, thì trong cả hai trường hợp giả định nớ tài khoản đều sẽ có lúc bị âm.
+Câu hỏi (tiền tính bằng ngàn đồng):
+1. L là bi nhiêu?
+2. X là chữ số mô?
+3. Giao dịch 4 là tiền vô (ghi 1) hay tiền ra (ghi 0)?
+4. m bằng bi nhiêu?
+5. Số dư cao nhứt trong tháng, tính luôn cả số dư đầu tháng, là bi nhiêu?
+6. Nếu bỏ dữ kiện về chuyện đổi chỗ hai giao dịch 4 với 5 (giữ nguyên mọi điều khác, kể cả dữ kiện đổi chỗ giao dịch 3 với 6), có bao nhiêu bộ (S, L, M, X, chiều giao dịch 4, m) thỏa mãn?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== R11 =====
+
+Bé Na (con gái anh Phúc và chị Hằng) học cách xưng hô cho bữa đám giỗ. Nhà quy ước như sau (chỉ xài đúng quy ước này thôi):
+- Bên nội theo lệ miền Tây: mấy người con của ông bà nội được kêu theo "thứ" từ lớn đến nhỏ: con đầu là Hai, con thứ nhì là Ba, rồi Tư, Năm, Sáu (hổng có "Một"). Na kêu anh trai của cha là bác, em trai của cha là chú, chị hoặc em gái của cha đều là cô.
+- Bên ngoại theo lệ Hà Nội: anh hoặc chị của má đều là bác; em trai của má là cậu; em gái của má là dì.
+Mã từ xưng hô: bác = 1, chú = 2, cô = 3, cậu = 4, dì = 5. Mã thứ: Hai = 2, Ba = 3, Tư = 4, Năm = 5, Sáu = 6.
+Ông bà nội có đúng 5 người con, không ai sanh đôi: Phúc (nam), Lộc (nam), Thọ (nam), Mai (nữ), Đào (nữ). Ông bà ngoại có đúng 5 người con, không ai sanh đôi: Hằng (nữ), Sơn (nam), Tùng (nam), Thủy (nữ), Hà (nữ).
+Dữ kiện:
+- Lối xóm kêu Mai là "cô Ba" (theo đúng thứ bên nội).
+- Lộc lớn tuổi hơn Thọ; Đào và Thọ sanh kế nhau (hổng có ai sanh xen giữa hai người).
+- Thủy lớn tuổi hơn Hà; Tùng lớn tuổi hơn Sơn; Sơn và Hằng sanh kế nhau (hổng có ai sanh xen giữa hai người).
+- Trong 8 người cô, chú, bác, cậu, dì (tức 4 anh chị em ruột của Phúc và 4 anh chị em ruột của Hằng), Na kêu đúng 2 người là bác.
+- Vẫn xét 8 người đó nghen: nếu giả sử cả hai bên đều kêu mọi anh trai hoặc chị gái của cha/má là bác, thì số người được Na kêu là bác sẽ nhiều hơn đúng 1 người so với khi giả sử cả hai bên chỉ kêu anh trai của cha/má là bác (chị gái không kêu là bác).
+Câu hỏi:
+1. Mã thứ của Phúc.
+2. Mã từ Na xài đặng kêu Thọ.
+3. Có bao nhiêu cặp thứ tự sinh (một thứ tự của 5 người con bên nội, một thứ tự của 5 người con bên ngoại) phù hợp với mọi dữ kiện?
+4. Bên ngoại, Na kêu bao nhiêu người là dì?
+5. Mã từ Na xài đặng kêu Sơn.
+6. Trong 8 người anh chị em ruột của cha và má, tổng số người mà Na kêu là chú hoặc dì là bao nhiêu?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== T08 =====
+
+ê nghe tụi nhỏ kể xongg t lú ngang :))
+chiều 30 Tết cái bình hoa trên bàn thờ đặt ở nhà trên bị vỡ. Lúc xảy ra chuyện, mỗi đứa trong năm đứa cháu Tí, Tèo, Bin (con trai) và Na, Mít (con gái) chỉ đang ở đúng một trong hai chỗ: nhà trên hoặc dưới bếp. Đúng một đứa trong năm đứa làm vỡ bình hoa; đứa làm vỡ lúc ấy tất nhiên đang ở nhà trên và chắc chắn nói dối. Mỗi đứa khai đúng một câu dưới đây (câu của đứa nói thật là đúng, câu của đứa nói dối là sai; câu ghép bằng "và" chỉ đúng khi cả hai vế cùng đúng, câu ghép bằng "hoặc" đúng khi có ít nhất một vế đúng):
+- Tí: "Lúc ấy cháu ở dưới bếp, hoặc Tèo nói dối."
+- Tèo: "Lúc ấy Bin ở cùng chỗ với cháu, và Mít không làm vỡ bình hoa."
+- Bin: "Lúc ấy Tèo ở dưới bếp, và Na nói thật."
+- Na: "Cháu không làm vỡ bình hoa, và lúc ấy Tí ở cùng chỗ với đứa làm vỡ."
+- Mít: "Số đứa ở nhà trên lúc ấy bằng đúng số đứa nói dối trong năm đứa."
+Bà nội nhớ chắc chắn ba điều: ở nhà trên có ít nhất một đứa nói thật và ở dưới bếp cx có ít nhất một đứa nói thật; lúc ấy ở nhà trên số cháu trai bằng số cháu gái; và trong cả năm đứa thì số đứa nói thật nhiều hơn hẳn số đứa nói dối.
+Mã: Tí=1, Tèo=2, Bin=3, Na=4, Mít=5.
+1. Mã của đứa làm vỡ bình hoa?
+2. Lúc ấy có bn đứa đang ở nhà trên?
+3. Bin nói thật (ghi 1) hay nói dối (ghi 0)?
+4. Tổng mã của nhg đứa lúc ấy đang ở dưới bếp?
+5. Tổng mã của nhg đứa nói dối?
+6. có bn cách xác định đồng thời (đứa làm vỡ, chỗ đứng của từng đứa, ai nói thật ai nói dối) thỏa mãn mọi điều trên?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== S02 =====
+
+Bốn đời nhà cụ Tạo có đúng 16 người sau (mã số, tên, giới tính):
+Đời 1: 1 cụ Tạo (nam) và 2 cụ Lụa (nữ), vợ chồng.
+Đời 2, ba con ruột của hai cụ: 3 Hùng (nam), 4 Mai (nữ), 5 Dũng (nam); thứ tự sinh chưa biết. Vợ chồng của họ: 6 Liên (nữ, vợ Hùng), 7 Phúc (nam, chồng Mai), 8 Xuân (nữ, vợ Dũng).
+Đời 3: 9 Tâm (nữ, sinh 1985), 10 Long (nam, 1988), 11 Bình (nam, 1983), 12 Yến (nữ, 1990). Mỗi người là con của đúng một trong ba cặp đời 2; một cặp có thể có nhiều con hoặc không có con nào. 13 Kiên (nam) là chồng Tâm, 14 Thảo (nữ) là vợ Long.
+Đời 4: 15 Bống (nữ, 2012) là con Tâm và Kiên; 16 Tít (nam, 2009) là con Long và Thảo.
+Không có quan hệ họ hàng nào khác giữa 16 người này.
+
+Quy ước xưng hô (kiểu miền Bắc, áp dụng đúng như sau, không dùng cách gọi khác):
+- Anh chị em ruột gọi nhau theo tuổi thật: người lớn hơn là anh (nam) hoặc chị (nữ), người nhỏ hơn là em.
+- Hai người cùng thế hệ nhưng khác nhánh: xét nơi hai nhánh tách ra, ai thuộc nhánh của người anh/chị thì là anh/chị, bất kể tuổi thật.
+- Anh chị em ruột và họ của bố: người thuộc vai trên bố là bác; vai dưới bố thì nam là chú, nữ là cô. Của mẹ: vai trên mẹ là bác; vai dưới mẹ thì nam là cậu, nữ là dì.
+- Vợ hoặc chồng của bác là bác; vợ của chú là thím; chồng của cô là chú; vợ của cậu là mợ; chồng của dì là chú.
+- Người con dâu, con rể gọi anh chị em của vợ/chồng mình như vợ/chồng mình gọi.
+- Bố mẹ của bố là ông nội, bà nội; của mẹ là ông ngoại, bà ngoại. Bố mẹ của ông bà là cụ.
+- Người khác cách hai đời ở trên: nếu bố (hoặc mẹ) gọi người đó là X thì mình gọi là "ông X" (người nam) hoặc "bà X" (người nữ), ví dụ ông chú, bà cô, bà thím.
+
+Dữ kiện:
+a) Bống gọi Phúc là ông chú.
+b) Tít gọi Hùng là ông bác và gọi Xuân là bà mợ.
+c) Bình gọi Tâm là em.
+
+Câu hỏi:
+1. Bống gọi bao nhiêu người là ông chú?
+2. Tít gọi bao nhiêu người là bác (đúng một chữ "bác", không kèm ông/bà)?
+3. Tổng mã số của những người mà Bống gọi là cậu?
+Ở ba câu sau, xét thêm điều kiện mỗi cặp đời 2 phải có con. Đếm riêng từng thứ tự sinh của ba anh chị em đời 2 và từng cách gán bố mẹ cho bốn người mã 9 đến 12.
+4. Bỏ riêng b), có bao nhiêu gia phả mà Tít gọi đúng bốn người là bác (đúng một chữ)?
+5. Trong số vừa đếm, có bao nhiêu gia phả mà tổng mã những người Bống gọi là bác (đúng một chữ) lớn hơn 20?
+6. Khôi phục b), bỏ riêng a). Trong các gia phả mà Bống gọi Tít là anh, tổng mã những người Bống gọi là bác (đúng một chữ) có bao nhiêu giá trị khác nhau?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== S10 =====
+
+Ba anh em góp tiền làm giỗ đầu cho cha: anh Hai, chị Ba, út Tư. Mọi số tiền tính bằng trăm nghìn đồng, là số nguyên không âm. Cách góp:
+- Anh Hai góp h.
+- Chị Ba góp b = (số nhỏ hơn giữa h và q) + p, với p, q là hai số nguyên không âm cố định chị đã tự đặt từ trước (không ai biết).
+- Út Tư góp t = số nhỏ hơn giữa r và phần nguyên của (h + b) / 3, với r là số nguyên không âm cố định út đã tự đặt từ trước (không ai biết).
+- Mẹ bù m = 40 - h - b - t nếu số này dương, ngược lại m = 0.
+Khi giả định ai đó góp khác đi (hoặc bị buộc góp một mức cố định), p, q và r giữ nguyên, những người còn lại vẫn tính theo đúng cách trên.
+Dữ kiện (đều đúng):
+(a) Thực tế mẹ bù 14.
+(b) Nếu anh Hai góp nhiều hơn thực tế 4 thì mẹ bù 9.
+(c) Nếu anh Hai góp ít hơn thực tế 3 thì mẹ bù 19.
+(d) Nếu anh Hai góp ít hơn thực tế 1, và trong giả định đó chị Ba bị buộc góp đúng 19, thì mẹ bù 5.
+Câu hỏi:
+1. Thực tế anh Hai góp bao nhiêu?
+2. q bằng bao nhiêu?
+3. Thực tế út Tư góp bao nhiêu?
+4. Nếu anh Hai góp ít hơn thực tế 4 thì mẹ bù bao nhiêu?
+5. Nếu chị Ba bị buộc góp 0 (anh Hai vẫn góp như thực tế) thì út Tư góp bao nhiêu?
+6. Anh Hai cần góp ít nhất bao nhiêu (chị Ba, út Tư và mẹ vẫn tính theo quy tắc) để mẹ không phải bù (tức m = 0)?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== T02 =====
+
+t vẽ cây gia phả xog lú lun :))
+bốn đời nhà cụ Tạo có đúng 16 ng sau (mã số, tên, giới tính):
+Đời 1: 1 cụ Tạo (nam) và 2 cụ Lụa (nữ), vợ chồng.
+Đời 2, ba con ruột của hai cụ: 3 Hùng (nam), 4 Mai (nữ), 5 Dũng (nam); thứ tự sinh chx bit. Vợ chồng của họ: 6 Liên (nữ, vợ Hùng), 7 Phúc (nam, chồng Mai), 8 Xuân (nữ, vợ Dũng).
+Đời 3: 9 Tâm (nữ, sinh 1985), 10 Long (nam, 1988), 11 Bình (nam, 1983), 12 Yến (nữ, 1990). Mỗi ng là con của đúng một trong ba cặp đời 2; một cặp có thể có nhiều con hoặc ko có con nào. 13 Kiên (nam) là chồng Tâm, 14 Thảo (nữ) là vợ Long.
+Đời 4: 15 Bống (nữ, 2012) là con Tâm và Kiên; 16 Tít (nam, 2009) là con Long và Thảo.
+Không có quan hệ họ hàng nào khác giữa 16 ng này.
+
+Quy ước xưng hô (kiểu miền Bắc, áp dụng đúng như sau, ko dùng cách gọi khác):
+- Anh chị em ruột gọi nhau theo tuổi thật: ng lớn hơn là anh (nam) hoặc chị (nữ), ng nhỏ hơn là em.
+- Hai ng cùng thế hệ nhưng khác nhánh: xét nơi hai nhánh tách ra, ai thuộc nhánh của ng anh/chị thì là anh/chị, bất kể tuổi thật.
+- Anh chị em ruột và họ của bố: ng thuộc vai trên bố là bác; vai dưới bố thì nam là chú, nữ là cô. Của mẹ: vai trên mẹ là bác; vai dưới mẹ thì nam là cậu, nữ là dì.
+- Vợ hoặc chồng của bác là bác; vợ của chú là thím; chồng của cô là chú; vợ của cậu là mợ; chồng của dì là chú.
+- Người con dâu, con rể gọi anh chị em của vợ/chồng mình như vợ/chồng mình gọi.
+- Bố mẹ của bố là ông nội, bà nội; của mẹ là ông ngoại, bà ngoại. Bố mẹ của ông bà là cụ.
+- Người khác cách hai đời ở trên: nếu bố (hoặc mẹ) gọi ng đó là X thì mình gọi là "ông X" (ng nam) hoặc "bà X" (ng nữ), ví dụ ông chú, bà cô, bà thím.
+
+info nè:
+a) Bống gọi Phúc là ông chú.
+b) Tít gọi Hùng là ông bác và gọi Xuân là bà mợ.
+c) Bình gọi Tâm là em.
+
+hỏi xíu nha:
+1. Bống gọi bn ng là ông chú?
+2. Tít gọi bn ng là bác (đúng một chữ "bác", ko kèm ông/bà)?
+3. Tổng mã số của nhg ng mà Bống gọi là cậu?
+Ở ba câu sau, xét thêm điều kiện mỗi cặp đời 2 phải có con. Đếm riêng từng thứ tự sinh của ba anh chị em đời 2 và từng cách gán bố mẹ cho bốn ng mã 9 đến 12.
+4. Bỏ riêng b), có bn gia phả mà Tít gọi đúng bốn ng là bác (đúng một chữ)?
+5. Trong số vừa đếm, có bn gia phả mà tổng mã nhg ng Bống gọi là bác (đúng một chữ) lớn hơn 20?
+6. Khôi phục b), bỏ riêng a). Trong các gia phả mà Bống gọi Tít là anh, tổng mã nhg ng Bống gọi là bác (đúng một chữ) có bn giá trị khác nhau?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== R10 =====
+
+Ba anh em hùn tiền làm đám giỗ đầu cho cha: anh Hai, chị Ba, út Tư. Mọi số tiền tính bằng trăm ngàn đồng, là số nguyên không âm. Cách góp như vầy:
+- Anh Hai góp h.
+- Chị Ba góp b = (số nhỏ hơn giữa h và q) + p, với p, q là hai số nguyên không âm cố định chị đã tự đặt sẵn hồi trước (hổng ai hay biết).
+- Út Tư góp t = số nhỏ hơn giữa r và phần nguyên của (h + b) / 3, với r là số nguyên không âm cố định út đã tự đặt sẵn hồi trước (hổng ai hay biết).
+- Má bù m = 40 - h - b - t nếu số này dương, còn không thì m = 0.
+Chừng giả định ai đó góp khác đi (hoặc bị buộc góp một mức cố định), p, q và r giữ nguyên, mấy người còn lại vẫn tính theo đúng cách trên.
+Dữ kiện (đều đúng):
+(a) Thực tế má bù 14.
+(b) Nếu anh Hai góp nhiều hơn thực tế 4 thì má bù 9.
+(c) Nếu anh Hai góp ít hơn thực tế 3 thì má bù 19.
+(d) Nếu anh Hai góp ít hơn thực tế 1, và trong giả định đó chị Ba bị buộc góp đúng 19, thì má bù 5.
+Câu hỏi:
+1. Thực tế anh Hai góp nhiêu?
+2. q bằng nhiêu?
+3. Thực tế út Tư góp nhiêu?
+4. Nếu anh Hai góp ít hơn thực tế 4 thì má bù nhiêu?
+5. Nếu chị Ba bị buộc góp 0 (anh Hai vẫn góp như thực tế) thì út Tư góp nhiêu?
+6. Anh Hai cần góp ít nhất nhiêu (chị Ba, út Tư và má vẫn tính theo quy tắc) để má không phải bù (tức m = 0)?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== S09 =====
+
+Giỗ đầu ông Hòa. Bảy người họ hàng được mời: ông Tư, bà Tư (vợ ông Tư), chú Sáu (con trai ông bà Tư), cô Bảy (con gái ông bà Tư), anh Khang (con chú Sáu), chị Vy (vợ Khang) và em Minh (con cô Bảy). Hôm đó mỗi người hoặc rảnh hoặc bận; việc đi hay không theo đúng các quy tắc sau, không có ngoại lệ:
+1. Ông Tư đi khi và chỉ khi ông rảnh.
+2. Bà Tư đi khi và chỉ khi bà rảnh và ông Tư đi.
+3. Chú Sáu đi khi và chỉ khi chú rảnh hoặc trường hợp ông Tư đi nhưng bà Tư không đi (ông đi một mình thì chú bỏ việc đi phụ ông).
+4. Cô Bảy đi khi và chỉ khi cô rảnh, chú Sáu đi và bà Tư không đi (xe chú Sáu chỉ còn chỗ đón cô khi không chở bà Tư).
+5. Anh Khang đi khi và chỉ khi anh rảnh và có ít nhất một trong hai người bà Tư, chú Sáu đi.
+6. Chị Vy đi khi và chỉ khi chị rảnh và anh Khang không đi (hai vợ chồng trông tiệm, chỉ một người được vắng).
+7. Em Minh đi khi và chỉ khi Minh rảnh và có đúng một trong hai người cô Bảy, chị Vy đi.
+Quy ước giả định: "nếu X bị buộc vắng" (hoặc "bị buộc đi") nghĩa là X vắng (hoặc đi) bất kể quy tắc của X; tình trạng rảnh/bận của mọi người giữ nguyên như thực tế; những người còn lại vẫn theo quy tắc. Trong một tình huống, một người là "then chốt" nếu riêng người đó bị buộc vắng (thêm vào các giả định của tình huống ấy) thì tổng số người đi giảm ít nhất 2.
+Dữ kiện: thực tế có đúng 3 người đi; biết thêm rằng nếu bà Tư bị buộc vắng thì có đúng 4 người đi.
+Câu hỏi:
+1. Có bao nhiêu bộ tình trạng rảnh/bận của 7 người phù hợp với mọi dữ kiện?
+2. Có bao nhiêu người mà tình trạng rảnh/bận thực tế được xác định chắc chắn?
+3. Nếu ông Tư bị buộc vắng và bà Tư bị buộc đi, có bao nhiêu người đi?
+4. Nếu chú Sáu bị buộc vắng và cô Bảy bị buộc đi, có bao nhiêu người đi?
+5. Trong tình huống "bà Tư bị buộc vắng", có bao nhiêu người then chốt?
+6. Xét mọi cách chọn hai người khác nhau X, Y rồi cho X bị buộc vắng và Y bị buộc đi; số người đi lớn nhất trong các tình huống như vậy là bao nhiêu?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== R02 =====
+
+Bốn đời nhà cụ Tạo có đúng 16 người ni (theo mã số, tên, giới tính):
+Đời 1: 1 cụ Tạo (nam) với 2 cụ Lụa (nữ), là vợ chồng.
+Đời 2, ba người con ruột của hai cụ: 3 Hùng (nam), 4 Mai (nữ), 5 Dũng (nam); thứ tự sanh trước sau ra răng thì chưa biết. Vợ chồng của mấy người nớ: 6 Liên (nữ, vợ Hùng), 7 Phúc (nam, chồng Mai), 8 Xuân (nữ, vợ Dũng).
+Đời 3: 9 Tâm (nữ, sanh 1985), 10 Long (nam, 1988), 11 Bình (nam, 1983), 12 Yến (nữ, 1990). Mỗi người đều là con của đúng một trong ba cặp ở đời 2; một cặp có thể có nhiều con mà cũng có thể không có người con mô hết. 13 Kiên (nam) là chồng Tâm, 14 Thảo (nữ) là vợ Long.
+Đời 4: 15 Bống (nữ, 2012) là con của Tâm với Kiên; 16 Tít (nam, 2009) là con của Long với Thảo.
+Giữa 16 người ni không còn quan hệ bà con họ hàng chi khác nữa.
+
+Lệ xưng hô (tính theo kiểu ngoài Bắc, cứ chiếu đúng y như ri mà kêu, không dùng lối kêu khác):
+- Anh chị em ruột kêu nhau theo tuổi thiệt: ai lớn tuổi hơn là anh (nam) hoặc chị (nữ), nhỏ tuổi hơn là em.
+- Hai người ngang vai cùng thế hệ mà khác nhánh: cứ xét ngay chỗ hai nhánh tách ra, ai nằm bên nhánh của người vai anh/chị thì là anh/chị, bất kể tuổi thiệt lớn nhỏ ra răng.
+- Anh chị em ruột với anh chị em họ bên ba: ai thuộc vai trên ba thì kêu là bác; vai dưới ba thì nam là chú, nữ là cô. Bên mạ: ai vai trên mạ cũng là bác; vai dưới mạ thì nam là cậu, nữ là dì.
+- Vợ hay chồng của bác đều là bác; vợ của chú là thím; chồng của cô là chú; vợ của cậu là mợ; chồng của dì là chú.
+- Con dâu, con rể kêu anh chị em của vợ/chồng mình y như vợ/chồng mình kêu rứa.
+- Ba mạ của ba là ông nội, bà nội; của mạ là ông ngoại, bà ngoại. Ba mạ của ông bà thì kêu là cụ.
+- Mấy người khác cách hai đời ở trên: hễ ba (hoặc mạ) kêu người nớ là X thì mình kêu là "ông X" (người nam) hoặc "bà X" (người nữ), ví dụ như ông chú, bà cô, bà thím.
+
+Chuyện đã biết:
+a) Con Bống kêu Phúc là ông chú.
+b) Thằng Tít kêu Hùng là ông bác và kêu Xuân là bà mợ.
+c) Bình kêu Tâm là em.
+
+Chừ hỏi mấy câu ni:
+1. Con Bống kêu bao nhiêu người là ông chú?
+2. Thằng Tít kêu bao nhiêu người là bác (đúng một chữ "bác" thôi, không kèm ông/bà)?
+3. Tổng mã số của mấy người mà con Bống kêu là cậu?
+Ở ba câu sau ni, xét thêm điều kiện mỗi cặp đời 2 phải có con. Đếm riêng từng thứ tự sinh của ba anh chị em đời 2 và từng cách gán bố mẹ cho bốn người mã 9 đến 12.
+4. Bỏ riêng b), có bao nhiêu gia phả mà Tít kêu đúng bốn người là bác (đúng một chữ)?
+5. Trong số vừa đếm, có bao nhiêu gia phả mà tổng mã những người Bống kêu là bác (đúng một chữ) lớn hơn 20?
+6. Khôi phục b), bỏ riêng a). Trong các gia phả mà Bống kêu Tít là anh, tổng mã những người Bống kêu là bác (đúng một chữ) có bao nhiêu giá trị khác nhau?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== T10 =====
+
+t bấm máy mãii vẫn chx ra, m tính giùm t đc ko
+ba anh em góp tiền làm giỗ đầu cho cha: anh Hai, chị Ba, út Tư. Mọi số tiền tính bằng trăm nghìn đồng, là số nguyên ko âm. Cách góp:
+- Anh Hai góp h.
+- Chị Ba góp b = (số nhỏ hơn giữa h và q) + p, vs p, q là hai số nguyên ko âm cố định chị đã tự đặt từ trc (ko ai bit).
+- Út Tư góp t = số nhỏ hơn giữa r và phần nguyên của (h + b) / 3, vs r là số nguyên ko âm cố định út đã tự đặt từ trc (ko ai bit).
+- Mẹ bù m = 40 - h - b - t nếu số này dương, ngược lại m = 0.
+Khi giả định ai đó góp khác đi (hoặc bị buộc góp một mức cố định), p, q và r giữ nguyên, nhg ng còn lại vẫn tính theo đúng cách trên.
+info nè (đều đúng):
+(a) thực tế mẹ bù 14.
+(b) nếu anh Hai góp nhiều hơn thực tế 4 thì mẹ bù 9.
+(c) nếu anh Hai góp ít hơn thực tế 3 thì mẹ bù 19.
+(d) nếu anh Hai góp ít hơn thực tế 1, và trong giả định đó chị Ba bị buộc góp đúng 19, thì mẹ bù 5.
+hỏi xíu nha:
+1. thực tế anh Hai góp bn?
+2. q bằng bn?
+3. thực tế út Tư góp bn?
+4. nếu anh Hai góp ít hơn thực tế 4 thì mẹ bù bn?
+5. nếu chị Ba bị buộc góp 0 (anh Hai vẫn góp như thực tế) thì út Tư góp bn?
+6. Anh Hai cần góp ít nhất bn (chị Ba, út Tư và mẹ vẫn tính theo quy tắc) để mẹ ko phải bù (tức m = 0)?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== R12 =====
+
+Nhóm Zalo lo đám giỗ có bốn người: Út Hiền và chị Tám là người miền Nam; cô Thoa và anh Quân là người miền Bắc. Mỗi người cứ xài từ theo vùng của mình, nghĩa như ri:
+- Người miền Nam: "thơm" là quả dứa; "mận" là quả roi; "chén" là bát ăn cơm; "đậu" (đứng một mình) là đậu xanh; "nem" (đứng một mình) là nem chua.
+- Người miền Bắc: "mận" là quả mận (khác quả roi); "chén" là chén uống trà (khác bát ăn cơm); "đậu" (đứng một mình) là đậu phụ; "nem" (đứng một mình) là nem rán (khác nem chua).
+Giá mua mỗi món (tính bằng nghìn đồng): quả dứa 20/trái; bát ăn cơm 15/cái; chén uống trà 10/cái; quả roi 30/ký; quả mận 45/ký; đậu xanh 25/gói; đậu phụ 15/gói; nem chua 40/hộp; nem rán 55/hộp.
+Hồi xuất tin nhắn ra, tên người gửi từ tin thứ hai trở đi bị mất trơn. Sáu tin theo đúng thứ tự thời gian, mỗi tin là một lời dặn mua riêng, chớ không trùng nhau:
+T1 (Út Hiền): "Mua 3 trái thơm, 10 cái chén."
+T2 (không rõ): "Lấy 6 cái chén, 1 ký mận."
+T3 (không rõ): "Mua 3 ký mận, 7 gói đậu."
+T4 (không rõ): "Thêm 2 hộp nem, 2 cái chén."
+T5 (không rõ): "Lấy 2 ký mận, 4 gói đậu."
+T6 (không rõ): "Thêm 3 hộp nem, 1 gói đậu."
+Dữ kiện:
+- Cả bốn người đều gửi ít nhất một tin, và không có hai tin liên tiếp nào do cùng một người gửi.
+- Nếu hiểu mọi từ "chén", "mận", "đậu", "nem" trong hết thảy sáu tin đều theo nghĩa miền Bắc ("thơm" vẫn là quả dứa) thì tổng số tiền tính ra ít hơn tổng số tiền đúng (khi hiểu mỗi tin theo vùng của người gửi tin nớ) là 75 nghìn đồng.
+- Tổng số tiền đúng của các tin do anh Quân gửi là 310 nghìn đồng.
+Câu hỏi (đơn vị: cái, ký, hộp, nghìn đồng):
+1. Tổng số bát ăn cơm cần mua.
+2. Tổng số ký quả roi cần mua.
+3. Tổng số hộp nem rán cần mua.
+4. Nếu riêng các tin của cô Thoa bị hiểu nhầm theo nghĩa miền Nam (các tin của ba người còn lại vẫn hiểu đúng theo vùng của họ), tổng số tiền của hết thảy sáu tin là bao nhiêu nghìn đồng?
+5. Có bao nhiêu cách gán người gửi cho T2, T3, T4, T5, T6 phù hợp với mọi dữ kiện?
+6. Tổng số chén uống trà cần mua.
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== R03 =====
+
+Nhà anh Tuấn xài một cuốn lịch âm giả định (hổng xài lịch âm thiệt ở ngoài). Dương lịch thì vẫn là lịch thường; bữa 24/10/2041 nhằm ngày Thứ Năm.
+Chiếu theo cuốn lịch giả định này: mùng 1 tháng Mười âm nhằm ngày 24/10/2041. Từ đó mấy tháng sau nối tiếp nhau như vầy: tháng Mười có 30 ngày, tháng Mười Một có 29 ngày, kế tiếp là tháng Mười Một nhuần có 30 ngày, rồi tới tháng Chạp có 29 ngày. Qua hết tháng Chạp là tới mùng 1 Tết.
+
+Năm nay trong nhà có hai đám giỗ:
+- Ông nội mất ngày 30 tháng Mười Một (tháng thường).
+- Bà ngoại mất ngày 3 tháng Mười Một nhuần (của một năm nhuần hồi trước).
+Lệ trong dòng họ quy định vầy:
+(R1) Ai mất vô tháng thường thì ngày giỗ chánh cứ tính theo tháng thường trùng tên. Còn ai mất vô tháng nhuần thì: năm nào có tháng nhuần trùng tên, giỗ chánh tính theo tháng nhuần đó; năm nào hổng có thì tính theo tháng thường.
+(R2) Hễ cái tháng tính giỗ mà hổng có ngày đó thì lấy ngày cuối của tháng đó làm ngày giỗ chánh.
+(R3) Được cúng giỗ ngay đúng ngày giỗ chánh, hoặc cúng sớm hơn tối đa 7 ngày; hổng được cúng trễ.
+(R4) Hễ cúng sớm thì bắt buộc phải nhằm Thứ Bảy hoặc Chủ Nhựt. Còn cúng ngay ngày giỗ chánh thì nhằm thứ mấy cũng được trơn.
+(R5) Hổng làm đám giỗ vô ngày mùng 1 hay ngày rằm (15) âm lịch.
+(R6) Đám giỗ ông nội bắt buộc phải có mặt anh Tuấn; ảnh ở nhà từ ngày 15/12/2041 cho tới hết ngày 3/1/2042. Còn đám giỗ bà ngoại thì hổng cần anh Tuấn.
+(R7) Hai đám giỗ hổng được cúng chung ngày, mà hai ngày cúng phải cách nhau ít nhứt 3 ngày (thí dụ cúng ngày 5 với ngày 8 là được).
+
+Câu hỏi (ngày tháng ghi dạng số YYYYMMDD, thí dụ 20420105):
+1. Ngày giỗ chánh của ông nội (dương lịch)?
+2. Ngày giỗ chánh của bà ngoại (dương lịch)?
+3. Tính riêng đám giỗ ông nội (R2 tới R6), có bao nhiêu ngày cúng được?
+Ba câu sau xét mọi lịch thỏa cả R1 đến R7. Chi phí tính bằng điểm, bằng tổng số ngày cúng sớm của cả hai đám cộng 4 điểm nếu hai ngày cúng không cùng tuần (tuần từ thứ Hai đến Chủ nhật).
+4. Có mấy cặp ngày cúng hợp lệ?
+5. Nếu tăng khoảng cách tối thiểu lên 4 ngày, chi phí nhỏ nhất là mấy?
+6. Trở về khoảng cách 3 ngày. Nếu Tuấn có thể về từ 14/12 thay vì 15/12 và cả hai đám đều phải cúng sớm, ngày cúng ông của lịch có chi phí nhỏ nhất là ngày nào?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== R07 =====
+
+Bữa đám giỗ, sáu người An, Bình, Cúc, Dũng, Hạnh, Phúc lần lượt vô thắp hương, mỗi người đi đúng một lượt khác nhau từ 1 tới 6, nỏ ai trùng ai. Biết chắc ri: An vô trước Bình (nỏ nhất thiết liền nhau), nhưng An nỏ vô ở lượt 1; Hạnh vô trước Phúc (cũng nỏ nhất thiết liền nhau).
+Xong rồi cả sáu người, mỗi người nói đúng một câu:
+- An: "Xen giữa tui với Bình có đúng hai người khác."
+- Bình: "Cúc vô trước An."
+- Cúc: "Dũng vô ở lượt kế liền ngay sau tui."
+- Dũng: "Phúc vô ở lượt lẻ (1, 3 hoặc 5)."
+- Hạnh: "Bình vô trước tui."
+- Phúc: "Người vô ở lượt kế liền ngay sau Hạnh là An hoặc Cúc."
+Biết rằng nỏ có hai người mô vô ở hai lượt kế liền nhau mà cùng nói sai, và tính trong ba người vô ở mấy lượt lẻ (1, 3, 5) thì số người nói đúng nhiều hơn hẳn so với trong ba người vô ở mấy lượt chẵn (2, 4, 6).
+Mã người: An=1, Bình=2, Cúc=3, Dũng=4, Hạnh=5, Phúc=6.
+1. Phúc vô ở lượt thứ mấy?
+2. Tổng mã của hết thảy mấy người nói sai là mấy?
+3. Nếu bỏ điều kiện so sánh số người nói đúng giữa nhóm lượt lẻ với nhóm lượt chẵn (giữ nguyên mọi dữ kiện và điều kiện khác), thì có mấy thứ tự thỏa mãn?
+4. Quay lại cấy đề gốc, nếu Bình nói "Cúc vô sau An" thay cho cấy câu cũ (giữ nguyên mọi dữ kiện và điều kiện khác của đề gốc), thì có mấy thứ tự thỏa mãn?
+5. Trong cấy trường hợp ở câu 4 nớ, mã của người vô đầu tiên (lượt 1) là mấy?
+6. Trong cấy trường hợp ở câu 3 nớ, mã của người vô cuối cùng (lượt 6) là mấy?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== T11 =====
+
+ê vụ xưng hô này gọi sao choo đúg z 😭
+bé Na (con gái anh Phúc và chị Hằng) học cách xưng hô cho buổi giỗ. Nhà quy ước như sau (chỉ dùng đúng quy ước này):
+- Bên nội theo lệ miền Tây: các con của ông bà nội đc gọi theo "thứ" từ lớn đến nhỏ: con đầu là Hai, con thứ hai là Ba, r Tư, Năm, Sáu (ko có "Một"). Na gọi anh trai của bố là bác, em trai của bố là chú, chị hoặc em gái của bố đều là cô.
+- Bên ngoại theo lệ Hà Nội: anh hoặc chị của mẹ đều là bác; em trai của mẹ là cậu; em gái của mẹ là dì.
+Mã từ xưng hô: bác = 1, chú = 2, cô = 3, cậu = 4, dì = 5. Mã thứ: Hai = 2, Ba = 3, Tư = 4, Năm = 5, Sáu = 6.
+Ông bà nội có đúng 5 ng con, ko ai sinh đôi: Phúc (nam), Lộc (nam), Thọ (nam), Mai (nữ), Đào (nữ). Ông bà ngoại có đúng 5 ng con, ko ai sinh đôi: Hằng (nữ), Sơn (nam), Tùng (nam), Thủy (nữ), Hà (nữ).
+info nè:
+- Hàng xóm gọi Mai là "cô Ba" (theo đúng thứ bên nội).
+- Lộc lớn tuổi hơn Thọ; Đào và Thọ sinh liền nhau (ko ai sinh giữa hai ng).
+- Thủy lớn tuổi hơn Hà; Tùng lớn tuổi hơn Sơn; Sơn và Hằng sinh liền nhau (ko ai sinh giữa hai ng).
+- Trong 8 ng cô, chú, bác, cậu, dì (tức 4 anh chị em ruột của Phúc và 4 anh chị em ruột của Hằng), Na gọi đúng 2 ng là bác.
+- Vẫn xét 8 ng đó: nếu giả sử cả hai bên đều gọi mọi anh trai hoặc chị gái của bố/mẹ là bác, thì số ng đc Na gọi là bác sẽ nhiều hơn đúng 1 ng so vs khi giả sử cả hai bên chỉ gọi anh trai của bố/mẹ là bác (chị gái ko gọi là bác).
+hỏi xíu nha:
+1. Mã thứ của Phúc.
+2. Mã từ Na dùng để gọi Thọ.
+3. có bn cặp thứ tự sinh (một thứ tự của 5 ng con bên nội, một thứ tự của 5 ng con bên ngoại) phù hợp vs mọi dữ kiện?
+4. Bên ngoại, Na gọi bn ng là dì?
+5. Mã từ Na dùng để gọi Sơn.
+6. Trong 8 ng anh chị em ruột của bố và mẹ, tổng số ng mà Na gọi là chú hoặc dì là bn?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== T05 =====
+
+ê m ơi nhìn cái sao kê này xogn t hoa mắt luôn 😵‍💫
+chị Hà giữ tk quỹ giỗ ông nội của bốn anh chị em. Đầu tháng số dư là 1.250.000đ. Sao kê trong tháng có đúng 7 gd, lần lượt theo thứ tự:
+1) Anh Sơn ck vào S đồng.
+2) Chi đặt đồ lễ 2.X40.000đ (X là một chữ số bị nhòe, từ 0 đến 9).
+3) Anh Long ck vào L đồng.
+4) Một gd 600.000đ ghi nội dung "ban ghe", ko rõ là tiền vào hay tiền ra.
+5) Trả tiền cỗ: m mâm, đơn giá 650.000đ một mâm (m là số nguyên từ 4 đến 8); nếu đặt từ 7 mâm trở lên thì đc nhà hàng bớt 250.000đ trên tổng tiền cỗ.
+6) Chị Mai ck vào M đồng.
+7) Chi hoa quả và phí 880.000đ.
+Biết thêm: S, L, M đôi một khác nhau, đều là bội của 500.000đ trong đoạn từ 1.000.000đ đến 4.000.000đ, và anh Sơn góp nhiều hơn anh Long. thực tế số dư ko bao h âm (từ đầu tháng và sau mỗi gd đều từ 0đ trở lên), cuối tháng sau gd 7 còn đúng 830.000đ. Cứ mỗi lần xong một gd mà số dư ngay sau đó nhỏ hơn hẳn 1.500.000đ thì ngân hàng gửi một tin cảnh báo (số dư đầu tháng ko tính là gd). Cả tháng có đúng 3 tin cảnh báo, và ko có hai gd liên tiếp nào cùng bị cảnh báo. Chị Hà nhẩm thấy: nếu giữ nguyên số tiền và chiều thu/chi của từng khoản nhưng đổi chỗ thứ tự gd 3 và gd 6 cho nhau, hoặc chỉ đổi chỗ thứ tự gd 4 và gd 5 cho nhau, thì trong cả hai trg hợp giả định ấy tài khoản đều sẽ có lúc bị âm.
+hỏi xíu nha (tiền tính bằng nghìn đồng):
+1. L là bn?
+2. X là chữ số nào?
+3. Giao dịch 4 là tiền vào (ghi 1) hay tiền ra (ghi 0)?
+4. m bằng bn?
+5. Số dư cao nhất trong tháng, tính cả số dư đầu tháng, là bn?
+6. nếu bỏ dữ kiện về việc đổi chỗ hai gd 4 và 5 (giữ nguyên mọi điều khác, kể cả dữ kiện đổi chỗ gd 3 và 6), có bn bộ (S, L, M, X, chiều gd 4, m) thỏa mãn?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== T07 =====
+
+ủa r ai vô trc ai 😭 t đọc lạii mấy lần r á
+hôm giỗ có sáu ng An, Bình, Cúc, Dũng, Hạnh, Phúc lần lượt vào thắp hương, mỗi ng đúng một lượt khác nhau từ 1 đến 6. Biết chắc: An vào trc Bình (ko nhất thiết liền nhau), nhưng An ko vào ở lượt 1; Hạnh vào trc Phúc (ko nhất thiết liền nhau).
+Sau đó cả sáu ng, mỗi ng nói đúng một câu:
+- An: "Giữa An và Bình có đúng hai người khác."
+- Bình: "Cúc vào trước An."
+- Cúc: "Dũng vào ở lượt kế tiếp ngay sau Cúc."
+- Dũng: "Phúc vào ở lượt lẻ (1, 3 hoặc 5)."
+- Hạnh: "Bình vào trước Hạnh."
+- Phúc: "Người vào ở lượt kế tiếp ngay sau Hạnh là An hoặc Cúc."
+Biết rằng ko có hai ng nào vào ở hai lượt kế tiếp nhau mà cùng nói sai, và tính trong ba ng vào ở các lượt lẻ (1, 3, 5) thì số ng nói đúng nhiều hơn hẳn so vs trong ba ng vào ở các lượt chẵn (2, 4, 6).
+Mã ng: An=1, Bình=2, Cúc=3, Dũng=4, Hạnh=5, Phúc=6.
+1. Phúc vào ở lượt thứ mấy?
+2. Tổng mã của tất cả nhg ng nói sai là bn?
+3. nếu bỏ điều kiện so sánh số ng nói đúng giữa nhóm lượt lẻ và nhóm lượt chẵn (giữ nguyên mọi dữ kiện và điều kiện khác), có bn thứ tự thỏa mãn?
+4. Quay lại đề gốc, nếu Bình nói "Cúc vào sau An" thay cho câu cũ (giữ nguyên mọi dữ kiện và điều kiện khác của đề gốc), có bn thứ tự thỏa mãn?
+5. Trong trg hợp ở câu 4, mã của ng vào đầu tiên (lượt 1) là bn?
+6. Trong trg hợp ở câu 3, mã của ng vào cuối cùng (lượt 6) là bn?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== T03 =====
+
+ê cái lịch này nhìnn hơi lạ đúg ko =))
+nhà anh Tuấn xài lịch âm giả định nha (ko dùng lịch âm thật). Dương lịch vẫn là lịch thường; ngày 24/10/2041 là Thứ Năm.
+Theo lịch giả định: mùng 1 tháng Mười âm là ngày 24/10/2041. Sau đó các tháng nối tiếp nhau như sau: tháng Mười có 30 ngày, tháng Mười Một có 29 ngày, tiếp theo là tháng Mười Một nhuận có 30 ngày, r tháng Chạp có 29 ngày. Hết tháng Chạp là mùng 1 Tết.
+
+Năm nay có hai đám giỗ:
+- Ông nội mất ngày 30 tháng Mười Một (tháng thường).
+- Bà ngoại mất ngày 3 tháng Mười Một nhuận (của một năm nhuận trc đây).
+Quy tắc của dòng họ:
+(R1) Người mất trong tháng thường thì ngày giỗ chính tính theo tháng thường cùng tên. Người mất trong tháng nhuận thì: năm nào có tháng nhuận cùng tên, giỗ chính tính theo tháng nhuận đó; năm ko có thì tính theo tháng thường.
+(R2) nếu tháng tính giỗ ko có ngày đó thì giỗ chính là ngày cuối của tháng ấy.
+(R3) Được làm giỗ đúng ngày giỗ chính, hoặc sớm hơn tối đa 7 ngày; ko đc làm muộn.
+(R4) nếu làm sớm thì phải vào Thứ Bảy hoặc Chủ Nhật. Làm đúng ngày giỗ chính thì thứ nào cx đc.
+(R5) Không làm giỗ vào ngày mùng 1 hoặc ngày rằm (15) âm lịch.
+(R6) Tuấn phải có mặt ở giỗ ông nội; Tuấn ở nhà từ ngày 15/12/2041 đến hết 3/1/2042. Giỗ bà ngoại ko cần Tuấn.
+(R7) Hai giỗ ko đc làm cùng ngày, và hai ngày làm phải cách nhau ít nhất 3 ngày (ví dụ ngày 5 và ngày 8 là đc).
+
+hỏi xíu nha (ngày viết dạng số YYYYMMDD, ví dụ 20420105):
+1. Ngày giỗ chính của ông nội (dương lịch)?
+2. Ngày giỗ chính của bà ngoại (dương lịch)?
+3. Xét riêng giỗ ông nội (R2 đến R6), có bn ngày có thể làm?
+Ba câu sau xét mọi lịch thỏa cả R1 đến R7. Chi phí tính bằng điểm, bằng tổng số ngày cúng sớm của cả hai đám cộng 4 điểm nếu hai ngày cúng ko cùng tuần (tuần từ thứ Hai đến Chủ nhật).
+4. có bn cặp ngày cúng hợp lệ?
+5. nếu tăng khoảng cách tối thiểu lên 4 ngày, chi phí nhỏ nhất là bn?
+6. Trở về khoảng cách 3 ngày. nếu Tuấn có thể về từ 14/12 thay vì 15/12 và cả hai đám đều phải cúng sớm, ngày cúng ông của lịch có chi phí nhỏ nhất là ngày nào?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== S06 =====
+
+Trước Tết, bà nội mang theo ví có đúng 2.500.000đ đi đổi tiền mới để mừng tuổi. Tiền mới bà nhận chỉ gồm bốn mệnh giá 20.000đ, 50.000đ, 100.000đ, 200.000đ, mệnh giá nào cũng có ít nhất một tờ. Người đổi tiền thu phí bằng 8% tổng mệnh giá các tờ loại nhỏ (20.000đ và 50.000đ) cộng với 4% tổng mệnh giá các tờ loại lớn (100.000đ và 200.000đ); bà trả cả tiền mới nhận về lẫn tiền phí từ ví. Sau đó bà mua thêm một số hộp mứt dừa (số nguyên từ 1 đến 5 hộp), mỗi hộp 85.000đ, cũng trả từ ví. Ngoài ra bà không thu hay chi gì khác; tối về kiểm lại trong ví còn đúng 357.000đ.
+Bà dùng hết toàn bộ số tờ tiền mới chia vào đúng 16 phong bì gồm hai loại là phong bì đỏ và phong bì vàng (loại nào cũng có ít nhất một cái). Mỗi phong bì đỏ bỏ đúng 2 tờ khác mệnh giá, và mọi phong bì đỏ đều có tổng số tiền bên trong bằng nhau. Mỗi phong bì vàng bỏ đúng 1 tờ. Tổng số tiền trong tất cả phong bì đỏ bằng tổng số tiền trong tất cả phong bì vàng, đồng thời số tiền trong mỗi phong bì đỏ lớn hơn hẳn số tiền trong bất kỳ phong bì vàng nào.
+Câu hỏi (tiền tính bằng nghìn đồng):
+1. Bà đã mua bao nhiêu hộp mứt dừa?
+2. Có bao nhiêu phong bì đỏ?
+3. Trong số tiền mới có bao nhiêu tờ 100.000đ?
+4. Bà trả phí đổi tiền bao nhiêu?
+5. Tổng tiền trong 5 phong bì có giá trị cao nhất là bao nhiêu?
+6. Có bao nhiêu bộ số lượng (số hộp mứt, số tờ 20.000đ, số tờ 50.000đ, số tờ 100.000đ, số tờ 200.000đ, số phong bì đỏ) thỏa mãn mọi điều trên?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== T04 =====
+
+m check dùmm t ngày nào tổ chức đc vs, t tính đi tính lại vẫn rối wa
+họ Nguyễn ở quê xài lịch âm giả định (ko dùng lịch âm thật). Dương lịch vẫn là lịch thường; ngày 27/6/2043 là Thứ Bảy.
+Theo lịch giả định: mùng 1 tháng Sáu âm là ngày 27/6/2043; tháng Sáu có 29 ngày, tháng Bảy có 30 ngày, tháng Tám có 29 ngày.
+
+Sắp tới có hai đám giỗ ở nhà thờ họ:
+- Chú Tư mất ngày 30 tháng Sáu.
+- Cụ bà mất ngày mùng 2 tháng Bảy.
+Quy tắc:
+(R1) nếu tháng ko có ngày mất thì giỗ chính là ngày cuối tháng đó.
+(R2) Mỗi giỗ đc làm đúng ngày giỗ chính hoặc sớm hơn tối đa 7 ngày, ko làm muộn.
+(R3) Làm sớm thì phải vào Thứ Bảy hoặc Chủ Nhật; đúng ngày giỗ chính thì thứ nào cx đc.
+(R4) Không làm giỗ vào mùng 1 hoặc rằm âm lịch.
+(R5) Chị Hằng (cháu gái của cụ bà) phải có mặt ở giỗ cụ bà. Chị làm theo ca: cứ làm ba ngày thì nghỉ một ngày, lặp lại đều đặn; ngày 3/7/2043 là một ngày nghỉ. Chị chỉ dự đc vào ngày nghỉ.
+(R6) có thể gộp hai giỗ vào một ngày nếu ngày đó hợp lệ cho cả hai giỗ. nếu làm riêng thì hai ngày phải khác nhau và ko liền kề.
+
+hỏi xíu nha (ngày viết dạng số YYYYMMDD, ví dụ 20430815):
+1. Ngày giỗ chính của chú Tư (dương lịch)?
+2. Ngày giỗ chính của cụ bà (dương lịch)?
+3. có bn ngày có thể làm giỗ gộp?
+Với ba câu sau, bỏ dữ kiện ngày 3/7 là ngày nghỉ. Xét bốn lịch ca có ngày nghỉ đầu tiên trong tháng 7 dương lần lượt là ngày 1, 2, 3 hoặc 4. Mỗi lịch vẫn lặp chu kỳ bốn ngày cả trc lẫn sau ngày nghỉ ấy.
+4. có bn lịch ca cho phép gộp giỗ?
+5. Tính tổng số bộ (lịch ca, ngày cúng chú Tư, ngày cúng cụ bà) hợp lệ nếu làm riêng.
+6. Chỉ xét các lịch ca cho phép làm riêng. Trong tháng Bảy âm, có bn ngày cuối tuần khác mùng 1 và rằm mà Hằng đc nghỉ theo ít nhất một trong các lịch ca này?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== S01 =====
+
+Đại gia đình ông Bảo có đúng 15 người sau (mã số, tên, giới tính):
+1 ông Bảo (nam), 2 bà Hạnh (nữ), là vợ chồng.
+Bốn con ruột của ông bà: 3 Quang (nam), 4 Lan (nữ), 5 Minh (nam), 6 Thu (nữ). Không ai sinh cùng năm; thứ tự sinh chưa biết.
+Dâu, rể: 7 Ngọc (nữ) là vợ Quang, 8 Đức (nam) là chồng Lan, 9 Hà (nữ) là vợ Minh, 10 Sơn (nam) là chồng Thu.
+Năm cháu: 11 Khang (nam, sinh 2010), 12 Vy (nữ, 2014), 13 Su (nữ, 2016), 14 Bin (nam, 2008), 15 Na (nữ, 2012). Mỗi cháu là con của đúng một trong bốn cặp vợ chồng trên, và cặp nào cũng có ít nhất một con.
+
+Quy ước xưng hô (kiểu miền Bắc, áp dụng đúng như sau, không dùng cách gọi khác):
+- Anh chị em ruột gọi nhau theo tuổi thật: người lớn hơn là anh (nam) hoặc chị (nữ), người nhỏ hơn là em.
+- Hai người cùng thế hệ nhưng khác nhánh: xét nơi hai nhánh tách ra, ai thuộc nhánh của người anh/chị thì là anh/chị, bất kể tuổi thật.
+- Anh chị em ruột và họ của bố: người thuộc vai trên bố là bác; vai dưới bố thì nam là chú, nữ là cô. Của mẹ: vai trên mẹ là bác; vai dưới mẹ thì nam là cậu, nữ là dì.
+- Vợ hoặc chồng của bác là bác; vợ của chú là thím; chồng của cô là chú; vợ của cậu là mợ; chồng của dì là chú.
+- Người con dâu, con rể gọi anh chị em của vợ/chồng mình như vợ/chồng mình gọi.
+- Cháu gọi bố mẹ của bố là ông nội, bà nội; bố mẹ của mẹ là ông ngoại, bà ngoại.
+
+Dữ kiện:
+a) Khang gọi Thu là cô và gọi Lan là bác.
+b) Vy và Khang là anh em ruột.
+c) Na gọi Hà là thím.
+d) Đức gọi Quang là em.
+e) Bin gọi tất cả anh chị em họ của mình là anh hoặc chị.
+
+Câu hỏi:
+1. Trong 15 người, Khang gọi bao nhiêu người là bác?
+2. Có bao nhiêu cháu gọi bà Hạnh là bà ngoại?
+3. Tổng mã số của những người mà Su gọi là mợ?
+Hai gia phả khác nhau nếu khác thứ tự sinh của bốn người con hoặc khác cặp bố mẹ của ít nhất một cháu.
+4. Bỏ riêng dữ kiện c), có bao nhiêu gia phả mà Na gọi đúng bốn cháu còn lại là em?
+5. Vẫn bỏ riêng c), xét các gia phả vừa đếm ở câu 4. Tính tổng các giá trị khác nhau của tổng mã ở câu 3, mỗi giá trị chỉ tính một lần.
+6. Khôi phục c), bỏ riêng b). Trong các gia phả mà có đúng ba cháu gọi bà Hạnh là bà ngoại, có bao nhiêu gia phả mà Khang được đúng hai cháu khác gọi là anh?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== S05 =====
+
+Chị Hà giữ tài khoản quỹ giỗ ông nội của bốn anh chị em. Đầu tháng số dư là 1.250.000đ. Sao kê trong tháng có đúng 7 giao dịch, lần lượt theo thứ tự:
+1) Anh Sơn chuyển vào S đồng.
+2) Chi đặt đồ lễ 2.X40.000đ (X là một chữ số bị nhòe, từ 0 đến 9).
+3) Anh Long chuyển vào L đồng.
+4) Một giao dịch 600.000đ ghi nội dung "ban ghe", không rõ là tiền vào hay tiền ra.
+5) Trả tiền cỗ: m mâm, đơn giá 650.000đ một mâm (m là số nguyên từ 4 đến 8); nếu đặt từ 7 mâm trở lên thì được nhà hàng bớt 250.000đ trên tổng tiền cỗ.
+6) Chị Mai chuyển vào M đồng.
+7) Chi hoa quả và phí 880.000đ.
+Biết thêm: S, L, M đôi một khác nhau, đều là bội của 500.000đ trong đoạn từ 1.000.000đ đến 4.000.000đ, và anh Sơn góp nhiều hơn anh Long. Thực tế số dư không bao giờ âm (từ đầu tháng và sau mỗi giao dịch đều từ 0đ trở lên), cuối tháng sau giao dịch 7 còn đúng 830.000đ. Cứ mỗi lần xong một giao dịch mà số dư ngay sau đó nhỏ hơn hẳn 1.500.000đ thì ngân hàng gửi một tin cảnh báo (số dư đầu tháng không tính là giao dịch). Cả tháng có đúng 3 tin cảnh báo, và không có hai giao dịch liên tiếp nào cùng bị cảnh báo. Chị Hà nhẩm thấy: nếu giữ nguyên số tiền và chiều thu/chi của từng khoản nhưng đổi chỗ thứ tự giao dịch 3 và giao dịch 6 cho nhau, hoặc chỉ đổi chỗ thứ tự giao dịch 4 và giao dịch 5 cho nhau, thì trong cả hai trường hợp giả định ấy tài khoản đều sẽ có lúc bị âm.
+Câu hỏi (tiền tính bằng nghìn đồng):
+1. L là bao nhiêu?
+2. X là chữ số nào?
+3. Giao dịch 4 là tiền vào (ghi 1) hay tiền ra (ghi 0)?
+4. m bằng bao nhiêu?
+5. Số dư cao nhất trong tháng, tính cả số dư đầu tháng, là bao nhiêu?
+6. Nếu bỏ dữ kiện về việc đổi chỗ hai giao dịch 4 và 5 (giữ nguyên mọi điều khác, kể cả dữ kiện đổi chỗ giao dịch 3 và 6), có bao nhiêu bộ (S, L, M, X, chiều giao dịch 4, m) thỏa mãn?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== S04 =====
+
+Họ Nguyễn ở quê dùng một cuốn lịch âm giả định (không dùng lịch âm thật). Dương lịch vẫn là lịch thường; ngày 27/6/2043 là Thứ Bảy.
+Theo lịch giả định: mùng 1 tháng Sáu âm là ngày 27/6/2043; tháng Sáu có 29 ngày, tháng Bảy có 30 ngày, tháng Tám có 29 ngày.
+
+Sắp tới có hai đám giỗ ở nhà thờ họ:
+- Chú Tư mất ngày 30 tháng Sáu.
+- Cụ bà mất ngày mùng 2 tháng Bảy.
+Quy tắc:
+(R1) Nếu tháng không có ngày mất thì giỗ chính là ngày cuối tháng đó.
+(R2) Mỗi giỗ được làm đúng ngày giỗ chính hoặc sớm hơn tối đa 7 ngày, không làm muộn.
+(R3) Làm sớm thì phải vào Thứ Bảy hoặc Chủ Nhật; đúng ngày giỗ chính thì thứ nào cũng được.
+(R4) Không làm giỗ vào mùng 1 hoặc rằm âm lịch.
+(R5) Chị Hằng (cháu gái của cụ bà) phải có mặt ở giỗ cụ bà. Chị làm theo ca: cứ làm ba ngày thì nghỉ một ngày, lặp lại đều đặn; ngày 3/7/2043 là một ngày nghỉ. Chị chỉ dự được vào ngày nghỉ.
+(R6) Có thể gộp hai giỗ vào một ngày nếu ngày đó hợp lệ cho cả hai giỗ. Nếu làm riêng thì hai ngày phải khác nhau và không liền kề.
+
+Câu hỏi (ngày viết dạng số YYYYMMDD, ví dụ 20430815):
+1. Ngày giỗ chính của chú Tư (dương lịch)?
+2. Ngày giỗ chính của cụ bà (dương lịch)?
+3. Có bao nhiêu ngày có thể làm giỗ gộp?
+Với ba câu sau, bỏ dữ kiện ngày 3/7 là ngày nghỉ. Xét bốn lịch ca có ngày nghỉ đầu tiên trong tháng 7 dương lần lượt là ngày 1, 2, 3 hoặc 4. Mỗi lịch vẫn lặp chu kỳ bốn ngày cả trước lẫn sau ngày nghỉ ấy.
+4. Có bao nhiêu lịch ca cho phép gộp giỗ?
+5. Tính tổng số bộ (lịch ca, ngày cúng chú Tư, ngày cúng cụ bà) hợp lệ nếu làm riêng.
+6. Chỉ xét các lịch ca cho phép làm riêng. Trong tháng Bảy âm, có bao nhiêu ngày cuối tuần khác mùng 1 và rằm mà Hằng được nghỉ theo ít nhất một trong các lịch ca này?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== R08 =====
+
+Chiều 30 Tết, cái lọ hoa trên ban thờ đặt ở nhà trên bị vỡ. Lúc xảy ra chuyện, mỗi đứa trong năm đứa cháu là Tí, Tèo, Bin (con trai) với Na, Mít (con gái) chỉ đang ở đúng một trong hai chỗ: nhà trên hoặc dưới bếp. Đích thị có đúng một đứa trong năm đứa đánh vỡ lọ hoa; đứa đánh vỡ lúc ấy tất nhiên đang ở nhà trên và chắc chắn nói dối. Mỗi đứa khai đúng một câu dưới đây (đứa nói thật thì câu khai đúng, đứa nói dối thì câu khai sai; câu nối bằng "và" chỉ đúng khi cả hai vế cùng đúng, câu nối bằng "hoặc" đúng khi có ít nhất một vế đúng):
+- Tí: "Lúc ấy cháu ở dưới bếp, hoặc thằng Tèo nói dối."
+- Tèo: "Lúc ấy thằng Bin ở cùng chỗ với cháu, và cái Mít không đánh vỡ lọ hoa."
+- Bin: "Lúc ấy thằng Tèo ở dưới bếp, và cái Na nói thật."
+- Na: "Cháu không đánh vỡ lọ hoa, và lúc ấy thằng Tí ở cùng chỗ với đứa đánh vỡ."
+- Mít: "Số đứa ở nhà trên lúc ấy bằng đúng số đứa nói dối trong năm đứa bọn cháu."
+Bà nội nhớ chắc chắn ba điều: ở nhà trên có ít nhất một đứa nói thật và ở dưới bếp cũng có ít nhất một đứa nói thật; lúc ấy ở nhà trên số cháu trai bằng số cháu gái; với lại trong cả năm đứa thì số đứa nói thật nhiều hơn hẳn số đứa nói dối.
+Mã từng đứa: Tí=1, Tèo=2, Bin=3, Na=4, Mít=5.
+1. Mã của đứa đánh vỡ lọ hoa là bao nhiêu?
+2. Lúc ấy có mấy đứa đang ở nhà trên?
+3. Cu Bin nói thật (ghi 1) hay nói dối (ghi 0)?
+4. Tổng mã của mấy đứa lúc ấy đang ở dưới bếp bằng bao nhiêu?
+5. Tổng mã của mấy đứa nói dối bằng bao nhiêu?
+6. Có bao nhiêu cách xác định đồng thời (đứa đánh vỡ, chỗ đứng của từng đứa, ai nói thật ai nói dối) thỏa mãn hết từng ấy điều ở trên?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== S12 =====
+
+Nhóm Zalo chuẩn bị giỗ có bốn người: Út Hiền và chị Tám là người miền Nam; cô Thoa và anh Quân là người miền Bắc. Mỗi người luôn dùng từ theo vùng của mình, nghĩa như sau:
+- Người miền Nam: "thơm" là quả dứa; "mận" là quả roi; "chén" là bát ăn cơm; "đậu" (đứng một mình) là đậu xanh; "nem" (đứng một mình) là nem chua.
+- Người miền Bắc: "mận" là quả mận (khác quả roi); "chén" là chén uống trà (khác bát ăn cơm); "đậu" (đứng một mình) là đậu phụ; "nem" (đứng một mình) là nem rán (khác nem chua).
+Giá mua mỗi món (tính bằng nghìn đồng): quả dứa 20/trái; bát ăn cơm 15/cái; chén uống trà 10/cái; quả roi 30/ký; quả mận 45/ký; đậu xanh 25/gói; đậu phụ 15/gói; nem chua 40/hộp; nem rán 55/hộp.
+Khi xuất tin nhắn, tên người gửi từ tin thứ hai trở đi bị mất. Sáu tin theo đúng thứ tự thời gian, mỗi tin là một yêu cầu mua riêng (không trùng nhau):
+T1 (Út Hiền): "Mua 3 trái thơm, 10 cái chén."
+T2 (không rõ): "Lấy 6 cái chén, 1 ký mận."
+T3 (không rõ): "Mua 3 ký mận, 7 gói đậu."
+T4 (không rõ): "Thêm 2 hộp nem, 2 cái chén."
+T5 (không rõ): "Lấy 2 ký mận, 4 gói đậu."
+T6 (không rõ): "Thêm 3 hộp nem, 1 gói đậu."
+Dữ kiện:
+- Cả bốn người đều gửi ít nhất một tin, và không có hai tin liên tiếp nào do cùng một người gửi.
+- Nếu hiểu mọi từ "chén", "mận", "đậu", "nem" trong cả sáu tin đều theo nghĩa miền Bắc ("thơm" vẫn là quả dứa) thì tổng số tiền tính ra ít hơn tổng số tiền đúng (khi hiểu mỗi tin theo vùng của người gửi tin đó) là 75 nghìn đồng.
+- Tổng số tiền đúng của các tin do anh Quân gửi là 310 nghìn đồng.
+Câu hỏi (đơn vị: cái, ký, hộp, nghìn đồng):
+1. Tổng số bát ăn cơm cần mua.
+2. Tổng số ký quả roi cần mua.
+3. Tổng số hộp nem rán cần mua.
+4. Nếu riêng các tin của cô Thoa bị hiểu nhầm theo nghĩa miền Nam (các tin của ba người còn lại vẫn hiểu đúng theo vùng của họ), tổng số tiền của cả sáu tin là bao nhiêu nghìn đồng?
+5. Có bao nhiêu cách gán người gửi cho T2, T3, T4, T5, T6 phù hợp với mọi dữ kiện?
+6. Tổng số chén uống trà cần mua.
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== T06 =====
+
+t đag tính vụ lì xì nè, m tính thử coii
+trc Tết bà nội đem theo ví có đúng 2.500.000đ đi đổi tiền mới để mừng tuổi. Tiền mới bà nhận chỉ gồm bốn mệnh giá 20.000đ, 50.000đ, 100.000đ, 200.000đ, mệnh giá nào cx có ít nhất một tờ. Người đổi tiền thu phí bằng 8% tổng mệnh giá các tờ loại nhỏ (20.000đ và 50.000đ) cộng vs 4% tổng mệnh giá các tờ loại lớn (100.000đ và 200.000đ); bà trả cả tiền mới nhận về lẫn tiền phí từ ví. Sau đó bà mua thêm một số hộp mứt dừa (số nguyên từ 1 đến 5 hộp), mỗi hộp 85.000đ, cx trả từ ví. Ngoài ra bà ko thu hay chi j khác; tối về kiểm lại trong ví còn đúng 357.000đ.
+Bà dùng hết toàn bộ số tờ tiền mới chia vào đúng 16 phong bì gồm hai loại là phong bì đỏ và phong bì vàng (loại nào cx có ít nhất một cái). Mỗi phong bì đỏ bỏ đúng 2 tờ khác mệnh giá, và mọi phong bì đỏ đều có tổng số tiền bên trong bằng nhau. Mỗi phong bì vàng bỏ đúng 1 tờ. tổng số tiền trong tất cả phong bì đỏ bằng tổng số tiền trong tất cả phong bì vàng, đồng thời số tiền trong mỗi phong bì đỏ lớn hơn hẳn số tiền trong bất kỳ phong bì vàng nào.
+hỏi xíu nha (tiền tính bằng nghìn đồng):
+1. Bà đã mua bn hộp mứt dừa?
+2. có bn phong bì đỏ?
+3. Trong số tiền mới có bn tờ 100.000đ?
+4. Bà trả phí đổi tiền bn?
+5. Tổng tiền trong 5 phong bì có giá trị cao nhất là bn?
+6. có bn bộ số lượng (số hộp mứt, số tờ 20.000đ, số tờ 50.000đ, số tờ 100.000đ, số tờ 200.000đ, số phong bì đỏ) thỏa mãn mọi điều trên?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.
+
+===== S11 =====
+
+Bé Na (con gái anh Phúc và chị Hằng) học cách xưng hô cho buổi giỗ. Nhà quy ước như sau (chỉ dùng đúng quy ước này):
+- Bên nội theo lệ miền Tây: các con của ông bà nội được gọi theo "thứ" từ lớn đến nhỏ: con đầu là Hai, con thứ hai là Ba, rồi Tư, Năm, Sáu (không có "Một"). Na gọi anh trai của bố là bác, em trai của bố là chú, chị hoặc em gái của bố đều là cô.
+- Bên ngoại theo lệ Hà Nội: anh hoặc chị của mẹ đều là bác; em trai của mẹ là cậu; em gái của mẹ là dì.
+Mã từ xưng hô: bác = 1, chú = 2, cô = 3, cậu = 4, dì = 5. Mã thứ: Hai = 2, Ba = 3, Tư = 4, Năm = 5, Sáu = 6.
+Ông bà nội có đúng 5 người con, không ai sinh đôi: Phúc (nam), Lộc (nam), Thọ (nam), Mai (nữ), Đào (nữ). Ông bà ngoại có đúng 5 người con, không ai sinh đôi: Hằng (nữ), Sơn (nam), Tùng (nam), Thủy (nữ), Hà (nữ).
+Dữ kiện:
+- Hàng xóm gọi Mai là "cô Ba" (theo đúng thứ bên nội).
+- Lộc lớn tuổi hơn Thọ; Đào và Thọ sinh liền nhau (không ai sinh giữa hai người).
+- Thủy lớn tuổi hơn Hà; Tùng lớn tuổi hơn Sơn; Sơn và Hằng sinh liền nhau (không ai sinh giữa hai người).
+- Trong 8 người cô, chú, bác, cậu, dì (tức 4 anh chị em ruột của Phúc và 4 anh chị em ruột của Hằng), Na gọi đúng 2 người là bác.
+- Vẫn xét 8 người đó: nếu giả sử cả hai bên đều gọi mọi anh trai hoặc chị gái của bố/mẹ là bác, thì số người được Na gọi là bác sẽ nhiều hơn đúng 1 người so với khi giả sử cả hai bên chỉ gọi anh trai của bố/mẹ là bác (chị gái không gọi là bác).
+Câu hỏi:
+1. Mã thứ của Phúc.
+2. Mã từ Na dùng để gọi Thọ.
+3. Có bao nhiêu cặp thứ tự sinh (một thứ tự của 5 người con bên nội, một thứ tự của 5 người con bên ngoại) phù hợp với mọi dữ kiện?
+4. Bên ngoại, Na gọi bao nhiêu người là dì?
+5. Mã từ Na dùng để gọi Sơn.
+6. Trong 8 người anh chị em ruột của bố và mẹ, tổng số người mà Na gọi là chú hoặc dì là bao nhiêu?
+
+Chỉ xuất một mảng JSON, không giải thích. Ghi sáu số nguyên theo thứ tự hỏi. Đại lượng không xác định duy nhất ghi -1. Số cách thì ghi đúng số đếm. Quy ước cho toàn bài: tập nghiệm gốc rỗng mã hóa là []. Không dùng công cụ hay nguồn ngoài.

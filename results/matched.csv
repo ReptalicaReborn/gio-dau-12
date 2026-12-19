@@ -1,0 +1,4 @@
+model,n,exact,hits,slots,detected,infeasible,capped,blank,reasoning_only_cap,output_tokens
+helium,36,32,161,180,6,6,3,3,3,375143
+luna,36,18,122,180,5,6,0,0,0,190196
+vai,36,1,9,180,0,6,34,34,34,582108
