@@ -10,7 +10,7 @@ def save(f,data):
  if data:
   with f.open('w') as h:
    w=csv.DictWriter(h,fieldnames=data[0]);w.writeheader();w.writerows(data)
-for m in ['helium','luna','vai']:
+for m in ['helium','luna','nano','vai']:
  rs=[]
  for r in map(json.loads,(p/(m+'.jsonl')).read_text().splitlines()):
   k=r['id'];a=keys[k[1:]];q=qs[k]
@@ -27,7 +27,7 @@ for m in ['helium','luna','vai']:
  print(m,16384,len(rs),totals['exact'],totals['capped'],totals['blank'],totals['cost'],totals['vnd'],rs[0]['served'])
 save(p/'scores.csv',rows);save(p/'summary.csv',summary)
 import html
-by={m:{r['id']:r for r in rows if r['model']==m} for m in ['helium','luna','vai']}
+by={m:{r['id']:r for r in rows if r['model']==m} for m in ['helium','luna','nano','vai']}
 common=set.intersection(*(set(d) for d in by.values()))
 matched=[]
 for m,d in by.items():
@@ -40,7 +40,7 @@ def table(title,data):
 page+=table(f'{len(common)} shared prompts',matched)
 page+='<p>Exact requires the whole array. Slots count individual answers on solvable questions. A blank scores zero. An empty array claims the scenario has no solution.</p>'
 page+='<h2>Exact matches by version</h2><table><tr><th>Model</th><th>Standard</th><th>Regional</th><th>Texting</th></tr>'
-names={'luna':'GPT-6 Luna','helium':'Gemini Helium','vai':'VAI-1.3.3'}
+names={'luna':'GPT-6 Luna','helium':'Gemini Helium','nano':'Mistral 5 Nano','vai':'VAI-1.3.3'}
 for m,d in by.items():
  page+='<tr><td>'+names[m]+'</td>'
  for style in 'SRT':
